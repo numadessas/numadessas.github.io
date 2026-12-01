@@ -153,6 +153,15 @@
   .track .tmeta{margin-top:auto;font-family:"Space Mono",monospace;font-size:11.5px;
     letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:38px}
+  @media(max-width:1080px){.kpis{grid-template-columns:repeat(6,1fr)}.kpi{grid-column:span 2}.kpi:nth-child(-n+2){grid-column:span 3}}
+  @media(max-width:600px){.kpis{grid-template-columns:1fr}.kpi,.kpi:nth-child(-n+2){grid-column:auto}}
+  .kpi{border:1px solid var(--line);border-radius:16px;padding:24px 22px 22px;
+    background:linear-gradient(180deg,rgba(147,255,120,.05),transparent);display:flex;flex-direction:column;gap:8px}
+  .kpi__n{font-family:var(--font-banner);font-size:clamp(34px,4vw,48px);line-height:1;color:var(--green)}
+  .kpi__t{font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--ink)}
+  .kpi__d{margin:0;color:#CFCFDF;font-size:14px;line-height:1.55}
+  .areas-k{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:44px}
   .disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:38px}
   .disc .d{border:1px solid var(--line);border-radius:16px;padding:26px 24px 24px;
     background:linear-gradient(180deg,rgba(147,255,120,.05),transparent);
@@ -303,7 +312,7 @@
       <h1>3<span class="dot">.</span>land</h1>
       <p class="lede" data-i18n="land3.lede">A studio that grew from a 3D metaverse into a multilingual cNFT marketplace, open-source tooling, and an on-chain game. I was its first hire — and helped give every launch one visual language.</p>
       <div class="metarow">
-        <div><div class="k" data-i18n="land3.k_role">Role</div><div class="v" data-i18n="land3.v_role">Multimedia Designer</div></div>
+        <div><div class="k" data-i18n="land3.k_role">Role</div><div class="v" data-i18n="land3.v_role">Brand &amp; Multimedia Designer</div></div>
         <div><div class="k" data-i18n="land3.k_years">Years</div><div class="v" data-i18n="land3.v_years">2023 — 2026</div></div>
         <div><div class="k" data-i18n="land3.k_sector">Sector</div><div class="v" data-i18n="land3.v_sector">Web3 &amp; Art</div></div>
         <div><div class="k" data-i18n="land3.k_scope">Scope</div><div class="v" data-i18n="land3.v_scope">Identity · Site · Product</div></div>
@@ -341,6 +350,31 @@
           field-of-view="28deg"
           style="--poster-color: transparent;"
         ></model-viewer>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker"><span class="num" data-i18n="land3.ach_num">KEY ACHIEVEMENTS</span><span class="line"></span></div>
+      <h2 data-i18n-html="land3.ach_h2">In numbers<span class="dot">.</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi__n">40</div><div class="kpi__t" data-i18n="land3.k1_t">Months</div><p class="kpi__d" data-i18n="land3.k1_d">Of experience contributing to the 3.land ecosystem (May 2023 – August 2026).</p></div>
+        <div class="kpi"><div class="kpi__n">Top 3</div><div class="kpi__t" data-i18n="land3.k2_t">Solana collections</div><p class="kpi__d" data-i18n="land3.k2_d">3.land collections ranked among the top collections in the Solana ecosystem.</p></div>
+        <div class="kpi"><div class="kpi__n">#2</div><div class="kpi__t" data-i18n="land3.k3_t">Solana dApp</div><p class="kpi__d" data-i18n="land3.k3_d">Packs reached the second position among the most-used Solana dApps during its launch week.</p></div>
+        <div class="kpi"><div class="kpi__n">#6</div><div class="kpi__t" data-i18n="land3.k4_t">Solana Seeker dApp</div><p class="kpi__d" data-i18n="land3.k4_d">Gib.meme ranked sixth among the most-used products during Solana Seeker launch week.</p></div>
+        <div class="kpi"><div class="kpi__n">4</div><div class="kpi__t" data-i18n="land3.k5_t">Web3 products</div><p class="kpi__d" data-i18n="land3.k5_d">Contributed to design, branding and communications across Metaverse, cNFT Minter, Packs and gib.meme.</p></div>
+      </div>
+      <div class="areas-k" data-i18n="land3.areas_k">Areas of contribution</div>
+      <div class="plist">
+        <span class="chip" data-i18n="land3.a1">Brand Design</span>
+        <span class="chip" data-i18n="land3.a2">Product Design</span>
+        <span class="chip" data-i18n="land3.a3">UI Design</span>
+        <span class="chip" data-i18n="land3.a4">Web3 Marketing</span>
+        <span class="chip" data-i18n="land3.a5">Communication Strategy</span>
+        <span class="chip" data-i18n="land3.a6">Social Media Management</span>
+        <span class="chip" data-i18n="land3.a7">Campaign Development</span>
+        <span class="chip" data-i18n="land3.a8">Product Launches</span>
       </div>
     </div>
   </section>
