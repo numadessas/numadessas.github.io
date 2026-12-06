@@ -987,6 +987,20 @@
     margin-top: 1rem;
   }
   .writing-grid--two { grid-template-columns: repeat(2, 1fr); }
+  /* Publications: 6-col grid → 2 wide cards on top, 3 below (fills width with odd count) */
+  .pub-grid { grid-template-columns: repeat(6, 1fr); }
+  .pub-grid > .writing-card { grid-column: span 2; }
+  .pub-grid > .writing-card:nth-child(-n+2) { grid-column: span 3; }
+  .writing-card-authors {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: #9a9a9a;
+    line-height: 1.6;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
   .writing-card.slide-card { padding: 0; overflow: hidden; }
   .slide-card-body { position: relative; padding: 2rem; }
   .slide-card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
@@ -1350,8 +1364,14 @@
     .project-card.narrow { grid-column: span 12; }
     .project-card.medium { grid-column: span 12; }
     .project-card.third { grid-column: span 6; }
+    .pub-grid { grid-template-columns: repeat(2, 1fr); }
+    .pub-grid > .writing-card,
+    .pub-grid > .writing-card:nth-child(-n+2) { grid-column: span 1; }
+    .pub-grid > .writing-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   @media (max-width: 768px) {
+    .pub-grid { grid-template-columns: 1fr; }
+    .pub-grid > .writing-card:last-child:nth-child(odd) { grid-column: auto; }
     nav { padding: 1rem 1.5rem; }
     .nav-links, .nav-cta { display: none; }
     .hamburger { display: flex; }
@@ -1646,7 +1666,7 @@
   <div class="section-inner">
     <div class="section-label" data-i18n="publications.label">Academic Output</div>
     <h2 class="section-title fade-up" data-i18n-html="publications.title">PUBLICATIONS<span style="color:var(--orange)">.</span></h2>
-    <div class="writing-grid fade-up" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="writing-grid pub-grid fade-up">
       <a href="https://repositorio.ufpe.br/handle/123456789/65915" target="_blank" class="writing-card">
         <div class="writing-card-cat" data-i18n="publications.diss_cat">Dissertation (Portuguese Only)</div>
         <div class="writing-card-title" data-i18n="publications.diss_title">"Computers Make Art" — Didactics for Web3</div>
@@ -1677,6 +1697,15 @@
         <div class="writing-card-excerpt" data-i18n="publications.ch_desc">
           Chapter from the collection of short courses from the WebMedia 2024 event. Translates blockchain and NFT concepts
           into an accessible educational language, result of my master's degree on teaching Web3 through artistic and design practice.</div>
+        <span class="writing-card-arrow writing-card-arrow--green">↗</span>
+      </a>
+      <a href="https://sol.sbc.org.br/index.php/imxw/article/view/35239" target="_blank" class="writing-card">
+        <div class="writing-card-cat" data-i18n="publications.paper3_cat">Paper</div>
+        <div class="writing-card-title" data-i18n="publications.paper3_title">Art and XR: Experiences With 3D Scanning and NFTs in Web 3.0 Education</div>
+        <div class="writing-card-excerpt" data-i18n="publications.paper3_desc">
+          Presented at IMXw 2025 (XR4Edu), it reports a Scientific Initiation project where Design, Pedagogy and Computer Science
+          students created, 3D-scanned and minted NFTs, and the accessibility barriers they faced.</div>
+        <div class="writing-card-authors"><span data-i18n="publications.coauthors">Co-authored with</span> Milena Gomes Silva, Artur Couto, Vitória Maria Alves de Faria, João Marcelo Teixeira, Walter Franklin M. Correia</div>
         <span class="writing-card-arrow writing-card-arrow--green">↗</span>
       </a>
     </div>

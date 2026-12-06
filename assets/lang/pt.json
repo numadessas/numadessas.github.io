@@ -139,7 +139,11 @@
     "paper2_desc": "Apresentado no SVR'23, este artigo investiga como NFTs e plataformas de metaverso podem ser usados para preservar e promover o patrimônio cultural indígena por meio da garantia de autoria.",
     "ch_cat": "Capítulo de Livro (Somente em Português)",
     "ch_title": "\"Computadores Fazem Arte\" — Blockchain & NFTs",
-    "ch_desc": "Capítulo da coletânea de minicursos do evento WebMedia 2024. Traduz conceitos básicos em blockchain, com linguagem educacional acessível, também parte do resultado da minha pesquisa de mestrado."
+    "ch_desc": "Capítulo da coletânea de minicursos do evento WebMedia 2024. Traduz conceitos básicos em blockchain, com linguagem educacional acessível, também parte do resultado da minha pesquisa de mestrado.",
+    "paper3_cat": "Artigo",
+    "paper3_title": "Arte e XR: experiências com escaneamento 3D e NFTs na educação em Web 3.0",
+    "paper3_desc": "Apresentado no IMXw 2025 (XR4Edu), relata um projeto de Iniciação Científica em que estudantes de Design, Pedagogia e Ciência da Computação criaram, escanearam em 3D e mintaram NFTs, e as barreiras de acessibilidade que enfrentaram.",
+    "coauthors": "Em coautoria com"
   },
   "contact": {
     "label": "Contato",
