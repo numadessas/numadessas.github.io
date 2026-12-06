@@ -990,18 +990,7 @@
   /* Publications: 6-col grid → 2 wide cards on top, 3 below (fills width with odd count) */
   .pub-grid { grid-template-columns: repeat(6, 1fr); }
   .pub-grid > .writing-card { grid-column: span 2; }
-  .pub-grid > .writing-card:nth-child(-n+2) { grid-column: span 3; }
-  .writing-card-authors {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-    color: #9a9a9a;
-    line-height: 1.6;
-    margin-top: 1rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid rgba(255,255,255,0.06);
-  }
-  .writing-card.slide-card { padding: 0; overflow: hidden; }
+  .pub-grid > .writing-card:nth-child(-n+2) { grid-column: span 3; }  .writing-card.slide-card { padding: 0; overflow: hidden; }
   .slide-card-body { position: relative; padding: 2rem; }
   .slide-card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
   .slide-card-thumb--web3 { background: #D3E3DA; }
@@ -1704,9 +1693,7 @@
         <div class="writing-card-title" data-i18n="publications.paper3_title">Art and XR: Experiences With 3D Scanning and NFTs in Web 3.0 Education</div>
         <div class="writing-card-excerpt" data-i18n="publications.paper3_desc">
           Presented at IMXw 2025 (XR4Edu), it reports a Scientific Initiation project where Design, Pedagogy and Computer Science
-          students created, 3D-scanned and minted NFTs, and the accessibility barriers they faced.</div>
-        <div class="writing-card-authors"><span data-i18n="publications.coauthors">Co-authored with</span> Milena Gomes Silva, Artur Couto, Vitória Maria Alves de Faria, João Marcelo Teixeira, Walter Franklin M. Correia</div>
-        <span class="writing-card-arrow writing-card-arrow--green">↗</span>
+          students created, 3D-scanned and minted NFTs, and the accessibility barriers they faced.</div>        <span class="writing-card-arrow writing-card-arrow--green">↗</span>
       </a>
     </div>
 
