@@ -7,7 +7,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 const CFG = {
-  src: 'EuWebsite2026compressed.glb',
+  // decimated from EuWebsite2026compressed.glb (3.3M tris) with gltf-transform simplify + draco
+  src: 'assets/3d/hero-bust.glb',               // 20% · ~670k tris · 1.3 MB
+  srcMobile: 'assets/3d/hero-bust-mobile.glb',  // 10% · ~340k tris · 0.7 MB
   waveDuration: 1.8,   // s, studio → chrome
   holdStudio: 5,       // s
   holdChrome: 2.5,     // s
@@ -15,12 +17,14 @@ const CFG = {
   edgeColor: '#ee6f22',
   chromeTint: '#f1ede8',
   chromeIridescence: 0.45,
+  scale: 1.2,          // bust size in the hero (1 = fits the box)
 };
 
 const host = document.getElementById('hero-model');
 const hero = document.getElementById('hero');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
+const smallScreen = coarse || innerWidth <= 875;
 
 function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
@@ -47,8 +51,29 @@ float snoise(vec3 v){
   return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
 `;
 
+// camera framing shared by the 3D and the blurred placeholder image
+const VIS = 2 * Math.tan(15 * Math.PI / 180);   // fov 30° → visible height per unit of distance
+function framing(w, h) {
+  const portrait = innerWidth <= 875 || (innerWidth <= 1080 && innerHeight > innerWidth);
+  const fitH = (portrait ? 2.9 : 1.95) / VIS;
+  const fitW = (portrait ? 1.9 : 1.45) / (VIS * (w / h));
+  return { portrait, z: Math.max(fitH, fitW) / CFG.scale, camY: portrait ? -.55 : .14 };   // desktop: a bit lower so the hair clears the nav
+}
+
+// placeholder: blurred still of the bust, same size/position as the 3D, until the first frame renders
+function placePlaceholder() {
+  const ph = host && host.querySelector('.hero-3d-ph');
+  if (!ph) return;
+  const w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight;
+  const f = framing(w, h), px = h / (VIS * f.z);
+  ph.style.height = (1.6 * px) + 'px';
+  ph.style.top = (h / 2 + f.camY * px) + 'px';
+}
+if (host) { placePlaceholder(); new ResizeObserver(placePlaceholder).observe(host); }
+
 async function init() {
-  if (!host || !webglOK()) return;
+  if (!host) return;
+  if (!webglOK()) { host.classList.add('no-3d'); return; }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -77,7 +102,7 @@ async function init() {
 
   // load + prepare geometry (GLB has positions + vertex colors only)
   const draco = new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
-  const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(CFG.src);
+  const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(smallScreen ? CFG.srcMobile : CFG.src);
   draco.dispose();
   gltf.scene.updateMatrixWorld(true);
   let headGeo, eyesGeo, eyesMatrix;
@@ -163,17 +188,13 @@ async function init() {
   }
 
   // layout: fit the bust inside the #hero-model box
-  let portrait = false;
   function resize() {
     const w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    portrait = innerWidth <= 875 || (innerWidth <= 1080 && innerHeight > innerWidth);
-    const vis = 2 * Math.tan(THREE.MathUtils.degToRad(15));          // visible height per unit distance
-    const fitH = (portrait ? 2.9 : 1.95) / vis;
-    const fitW = (portrait ? 1.9 : 1.45) / (vis * camera.aspect);
-    camera.position.set(0, portrait ? -.55 : 0, Math.max(fitH, fitW));
-    camera.lookAt(0, portrait ? -.55 : 0, 0);
+    const f = framing(w, h);
+    camera.position.set(0, f.camY, f.z);
+    camera.lookAt(0, f.camY, 0);
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host);
@@ -182,6 +203,27 @@ async function init() {
   // input
   const mouse = new THREE.Vector2(), sm = new THREE.Vector2();
   let hasPointer = false;
+
+  // phones: head follows the device tilt (gyroscope). Android gives it freely;
+  // iOS needs a permission prompt, so there we keep the slow sway instead.
+  let tilt = null, base = null;
+  const clamp = (x) => Math.max(-1, Math.min(1, x));
+  function onOrient(e) {
+    if (e.beta == null || e.gamma == null) return;
+    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    let x, y;
+    if (ang === 90) { x = e.beta; y = -e.gamma; }
+    else if (ang === -90 || ang === 270) { x = -e.beta; y = e.gamma; }
+    else if (ang === 180) { x = -e.gamma; y = -e.beta; }
+    else { x = e.gamma; y = e.beta; }
+    if (!base) base = { x, y };
+    base.x += (x - base.x) * .004;   // slowly re-center on however the phone is being held
+    base.y += (y - base.y) * .004;
+    tilt = { x: clamp((x - base.x) / 22), y: clamp((y - base.y) / 22) };
+  }
+  const iosNeedsPermission = typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
+  if (coarse && !reduceMotion && !iosNeedsPermission && 'DeviceOrientationEvent' in window) addEventListener('deviceorientation', onOrient, { passive: true });
+
   addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
     hasPointer = true;
@@ -219,6 +261,7 @@ async function init() {
     // head follows the cursor; touch / no mouse → slow sway (like the old model-viewer)
     let tx, ty;
     if (hasPointer) { tx = mouse.x; ty = mouse.y; }
+    else if (tilt) { tx = tilt.x; ty = -tilt.y; }
     else if (!reduceMotion) { tx = Math.sin(t * .5) * .6; ty = 0; }
     else { tx = 0; ty = 0; }
     sm.x = THREE.MathUtils.damp(sm.x, tx, 3, dt);
@@ -228,11 +271,11 @@ async function init() {
     holder.position.y = reduceMotion ? 0 : Math.sin(t * .8) * .015;
 
     renderer.render(scene, camera);
-    if (canvas.style.opacity !== '1') canvas.style.opacity = '1';
+    if (canvas.style.opacity !== '1') { canvas.style.opacity = '1'; host.classList.add('is-3d-ready'); }
   });
 }
 
 // start after the page is interactive (GLB + normals are heavy)
-const start = () => init().catch(err => console.warn('[hero3d]', err));
+const start = () => init().catch(err => { console.warn('[hero3d]', err); host && host.classList.add('no-3d'); });
 if (document.readyState === 'complete') setTimeout(start, 50);
 else addEventListener('load', () => setTimeout(start, 50), { once: true });

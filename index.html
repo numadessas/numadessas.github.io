@@ -43,7 +43,6 @@
 } }
 </script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="preload" href="EuWebsite2026compressed.glb" as="fetch" type="model/gltf-binary" crossorigin>
 <script type="module" src="assets/js/hero3d.js"></script>
 <style>
   :root {
@@ -342,6 +341,22 @@
     background: transparent;
     pointer-events: none;
   }
+
+  /* Placeholder do 3D: still desfocado até o primeiro quadro do three.js */
+  .hero-3d-ph {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 90%;
+    width: auto;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+    filter: blur(12px);
+    pointer-events: none;
+    transition: opacity 1.2s ease, filter 1.2s ease;
+  }
+  .hero-model-viewer.is-3d-ready .hero-3d-ph { opacity: 0; filter: blur(24px); }
+  .hero-model-viewer.no-3d .hero-3d-ph { opacity: 0.9; filter: none; }
 
   /* Overlay para legibilidade do texto */
   .hero-overlay {
@@ -1597,7 +1612,7 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
-  <div id="hero-model" class="hero-model-viewer" role="img" aria-label="3D character"></div>
+  <div id="hero-model" class="hero-model-viewer" role="img" aria-label="3D character"><img class="hero-3d-ph" src="assets/img/hero-bust-placeholder.webp" alt="" aria-hidden="true" fetchpriority="high"></div>
   <div class="hero-tag" data-i18n="hero.tag">Brand · Web · Visual · Graphic Designer</div>
   <h1 class="hero-headline">NUMA<span class="accent">.</span></h1>
   <div class="hero-sub">
