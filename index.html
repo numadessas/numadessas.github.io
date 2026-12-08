@@ -2063,8 +2063,15 @@
     const hero = document.getElementById('hero');
     let lastState = '';
 
+    // celular: sem troca para position:fixed (redimensionava o canvas no meio do scroll e travava)
+    const isMobileHero = () => matchMedia('(max-width: 875px), (pointer: coarse)').matches;
+
     function updateParallax() {
       if (!hero) return;
+      if (isMobileHero()) {
+        if (lastState !== 'mobile') { mv.style.position = ''; mv.style.top = ''; mv.style.width = ''; mv.style.height = ''; lastState = 'mobile'; }
+        return;
+      }
       const heroBottom = hero.getBoundingClientRect().bottom;
       const scrollY = window.scrollY;
 
@@ -2123,6 +2130,7 @@
     cursor.style.top = my + 'px';
   });
   function animRing() {
+    if (matchMedia('(pointer: coarse)').matches) return;   // sem cursor custom no touch: não gasta frame
     rx += (mx - rx) * 0.12;
     ry += (my - ry) * 0.12;
     ring.style.left = rx + 'px';

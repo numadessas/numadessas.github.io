@@ -11,7 +11,7 @@ const CFG = {
   src: 'assets/3d/hero-bust.glb',               // 20% · ~670k tris · 1.3 MB
   srcMobile: 'assets/3d/hero-bust-mobile.glb',  // 10% · ~340k tris · 0.7 MB
   waveDuration: 1.8,   // s, studio → chrome
-  holdStudio: 5,       // s
+  holdStudio: 5,       // s (phones: 3 s, so the wave shows up sooner)
   holdChrome: 2.5,     // s
   liquid: 0.015,       // base surface ripple
   edgeColor: '#ee6f22',
@@ -69,14 +69,29 @@ function placePlaceholder() {
   ph.style.height = (1.6 * px) + 'px';
   ph.style.top = (h / 2 + f.camY * px) + 'px';
 }
-if (host) { placePlaceholder(); new ResizeObserver(placePlaceholder).observe(host); }
+// phones: the URL bar collapsing while scrolling changes the height every few px —
+// ignore small height-only changes so the canvas is never re-allocated mid-scroll
+function significantResize(prev, w, h) {
+  if (!prev.w) return true;
+  if (w !== prev.w) return true;
+  return !smallScreen || Math.abs(h - prev.h) > prev.h * .2;
+}
+const phSize = {};
+if (host) {
+  placePlaceholder();
+  new ResizeObserver(() => {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!significantResize(phSize, w, h)) return;
+    phSize.w = w; phSize.h = h; placePlaceholder();
+  }).observe(host);
+}
 
 async function init() {
   if (!host) return;
   if (!webglOK()) { host.classList.add('no-3d'); return; }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, smallScreen ? 1.25 : 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const canvas = renderer.domElement;
@@ -197,8 +212,26 @@ async function init() {
     camera.lookAt(0, f.camY, 0);
     camera.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(host);
+  const glSize = {};
+  new ResizeObserver(() => {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!significantResize(glSize, w, h)) return;
+    glSize.w = w; glSize.h = h; resize();
+  }).observe(host);
   resize();
+
+  // phones: fade the 3D out fast as soon as the visitor scrolls, then stop rendering
+  // so the GPU is free and the rest of the page scrolls smoothly
+  let fadeP = 0;
+  if (smallScreen) {
+    const onScroll = () => {
+      fadeP = Math.min(1, Math.max(0, scrollY / (innerHeight * .45)));
+      host.style.opacity = String(.9 * (1 - fadeP));
+      host.style.visibility = fadeP >= 1 ? 'hidden' : '';
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 
   // input
   const mouse = new THREE.Vector2(), sm = new THREE.Vector2();
@@ -240,7 +273,7 @@ async function init() {
 
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), .05);
-    if (!heroVisible || document.hidden) return;
+    if (!heroVisible || document.hidden || fadeP >= 1) return;
     t += dt;
     U.uTime.value = t;
 
@@ -248,7 +281,7 @@ async function init() {
       // automatic studio ↔ chrome cycle
       timer += dt;
       const settled = Math.abs(v - target) < 1e-3;
-      if (settled && timer > (target ? CFG.holdChrome : CFG.holdStudio)) { target = 1 - target; timer = 0; }
+      if (settled && timer > (target ? CFG.holdChrome : (smallScreen ? 3 : CFG.holdStudio))) { target = 1 - target; timer = 0; }
       if (!settled) { timer = 0; v += Math.sign(target - v) * Math.min(Math.abs(target - v), dt / CFG.waveDuration); }
       const k = ease(v);
       U.uChrome.value = k;
@@ -262,13 +295,14 @@ async function init() {
     let tx, ty;
     if (hasPointer) { tx = mouse.x; ty = mouse.y; }
     else if (tilt) { tx = tilt.x; ty = -tilt.y; }
-    else if (!reduceMotion) { tx = Math.sin(t * .5) * .6; ty = 0; }
+    else if (!reduceMotion) { tx = Math.sin(t * .7) * .75 + Math.sin(t * 1.9) * .08; ty = Math.sin(t * .45 + 1) * .35; }   // livelier look-around
     else { tx = 0; ty = 0; }
     sm.x = THREE.MathUtils.damp(sm.x, tx, 3, dt);
     sm.y = THREE.MathUtils.damp(sm.y, ty, 3, dt);
     root.rotation.y = sm.x * .55 + (reduceMotion ? 0 : Math.sin(t * .3) * .04);
     root.rotation.x = -sm.y * .22;
-    holder.position.y = reduceMotion ? 0 : Math.sin(t * .8) * .015;
+    holder.position.y = (reduceMotion ? 0 : Math.sin(t * .8) * .015) + fadeP * .25;
+    holder.scale.setScalar(1 - fadeP * .12);
 
     renderer.render(scene, camera);
     if (canvas.style.opacity !== '1') { canvas.style.opacity = '1'; host.classList.add('is-3d-ready'); }
