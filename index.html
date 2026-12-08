@@ -36,7 +36,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Instrument+Sans:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="preload" href="EuWebsite2026compressed.glb" as="fetch" type="model/gltf-binary" crossorigin>
+<script type="module" src="assets/js/hero3d.js"></script>
 <style>
   :root {
     --orange: #ee6f22;
@@ -1589,26 +1597,7 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
-  <model-viewer
-    id="hero-model"
-    class="hero-model-viewer"
-    src="EuWebsite2026compressed.glb"
-    alt="3D character"
-    camera-controls
-    disable-zoom
-    disable-pan
-    interaction-prompt="none"
-    shadow-intensity="1"
-    shadow-softness="2"
-    exposure="0.5"
-    tone-mapping="commerce"
-    environment-image="neutral"
-    camera-orbit="0deg 45deg 2m"
-    min-camera-orbit="auto auto auto"
-    max-camera-orbit="auto auto auto"
-    field-of-view="30deg"
-    style="--poster-color: transparent;"
-  ></model-viewer>
+  <div id="hero-model" class="hero-model-viewer" role="img" aria-label="3D character"></div>
   <div class="hero-tag" data-i18n="hero.tag">Brand · Web · Visual · Graphic Designer</div>
   <h1 class="hero-headline">NUMA<span class="accent">.</span></h1>
   <div class="hero-sub">
@@ -2039,53 +2028,12 @@
 </footer>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // MODEL VIEWER: luxury oscillation + parallax
+  // HERO 3D: parallax do container (#hero-model)
   (function() {
     const mv = document.getElementById('hero-model');
     if (!mv) return;
 
-    // --- Oscilação com easing mais orgânico ---
-    let startTime = null;
-    const AMPLITUDE = 30; // graus
-    const DURATION = 6000; // tempo de um ciclo completo (ms)
-
-    // easing cubic suave (mais "pesado" nas pontas)
-    function easeInOutCubic(t) {
-      return t < 0.5
-        ? 4 * t * t * t
-        : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function rotateTick(time) {
-      if (!startTime) startTime = time;
-
-      const elapsed = time - startTime;
-
-      // loop 0 → 1 → 0
-      const progress = (elapsed % DURATION) / DURATION;
-
-      // transforma em ping-pong (vai e volta)
-      const pingPong = progress < 0.5
-        ? progress * 2
-        : (1 - progress) * 2;
-
-      // aplica easing
-      const eased = easeInOutCubic(pingPong);
-
-      // converte para -AMPLITUDE → +AMPLITUDE
-      const angle = (eased * 2 - 1) * AMPLITUDE;
-
-      // Responsive: janelas <= 875px (ou tablet portrait) usam framing mobile (~20% menor, sem corte)
-      const isMobileView = window.innerWidth <= 875
-        || (window.innerWidth <= 1080 && window.innerHeight > window.innerWidth);
-      const distance = isMobileView ? '2.75m' : '2.5m';
-      const pitch = isMobileView ? '72deg' : '80deg';
-
-      mv.setAttribute('camera-orbit', `${angle}deg ${pitch} ${distance}`);
-
-      requestAnimationFrame(rotateTick);
-    }
-    requestAnimationFrame(rotateTick);
+    // rotação/seguir cursor agora ficam em assets/js/hero3d.js (three.js)
 
     // --- Parallax ---
     const hero = document.getElementById('hero');
