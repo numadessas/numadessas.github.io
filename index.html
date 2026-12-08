@@ -1529,6 +1529,15 @@
     }
   }
 
+  /* HERO mobile: textos centralizados */
+  @media (max-width: 875px) {
+    .hero-tag { justify-content: center; text-align: center; flex-wrap: wrap; }
+    .hero-tag::before { display: none; }
+    .hero-headline { text-align: center; font-size: min(clamp(5rem, 14vw, 14rem), calc((100vw - 3.2rem) / 5)); }  /* "NUMA." ≈ 4.85em: cabe inteiro */
+    .hero-sub { align-items: center; text-align: center; }
+    .hero-pills { justify-content: center; }
+  }
+
   /* PRESS — compact cards */
   #press .writing-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   #press .writing-card { padding: 1.15rem 1.25rem; }
