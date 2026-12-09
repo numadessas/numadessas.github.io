@@ -42,8 +42,19 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<script type="module" src="assets/js/hero3d.js"></script>
+<script>
+  // hero: celular/touch usa sequência de imagens (leve, sem three.js); desktop usa o 3D em tempo real
+  (function () {
+    var mobile = matchMedia('(pointer: coarse)').matches || innerWidth <= 875;
+    if (!mobile) {
+      var l = document.createElement('link'); l.rel = 'modulepreload';
+      l.href = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'; document.head.appendChild(l);
+    }
+    var s = document.createElement('script'); s.type = 'module';
+    s.src = mobile ? 'assets/js/hero-seq.js' : 'assets/js/hero3d.js';
+    document.head.appendChild(s);
+  })();
+</script>
 <style>
   :root {
     --orange: #ee6f22;
@@ -356,6 +367,9 @@
     transition: opacity 1.2s ease, filter 1.2s ease;
   }
   .hero-model-viewer.is-3d-ready .hero-3d-ph { opacity: 0; filter: blur(24px); }
+  /* mobile: sequência de imagens no lugar do three.js (assets/js/hero-seq.js) */
+  .hero-seq { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity .8s ease; }
+  .hero-model-viewer.is-3d-ready .hero-seq { opacity: 1; }
   .hero-model-viewer.no-3d .hero-3d-ph { opacity: 0.9; filter: none; }
 
   /* Overlay para legibilidade do texto */
