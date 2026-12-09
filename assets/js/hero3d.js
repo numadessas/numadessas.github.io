@@ -10,9 +10,9 @@ const CFG = {
   // decimated from EuWebsite2026compressed.glb (3.3M tris) with gltf-transform simplify + draco
   src: 'assets/3d/hero-bust.glb',               // 20% · ~670k tris · 1.3 MB
   srcMobile: 'assets/3d/hero-bust-mobile.glb',  // 10% · ~340k tris · 0.7 MB
-  waveDuration: 1.8,   // s, studio → chrome
-  holdStudio: 5,       // s (phones: 3 s, so the wave shows up sooner)
-  holdChrome: 2.5,     // s
+  waveDuration: 1.2,   // s, studio → chrome
+  holdStudio: 2,       // s
+  holdChrome: 1.2,     // s
   liquid: 0.015,       // base surface ripple
   edgeColor: '#ee6f22',
   chromeTint: '#f1ede8',
@@ -281,7 +281,7 @@ async function init() {
       // automatic studio ↔ chrome cycle
       timer += dt;
       const settled = Math.abs(v - target) < 1e-3;
-      if (settled && timer > (target ? CFG.holdChrome : (smallScreen ? 3 : CFG.holdStudio))) { target = 1 - target; timer = 0; }
+      if (settled && timer > (target ? CFG.holdChrome : CFG.holdStudio)) { target = 1 - target; timer = 0; }
       if (!settled) { timer = 0; v += Math.sign(target - v) * Math.min(Math.abs(target - v), dt / CFG.waveDuration); }
       const k = ease(v);
       U.uChrome.value = k;

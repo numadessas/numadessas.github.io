@@ -6,9 +6,9 @@
 const CFG = {
   dir: 'assets/img/hero-seq/',
   frames: 40,
-  fps: 12,
-  holdStudio: 1.6,   // s paused on the first frame (studio)
-  holdChrome: 1.0,   // s paused on the last frame (chrome)
+  fps: 18,
+  holdStudio: 0.25,  // s paused on the first frame (studio) — the eased turn already slows into it
+  holdChrome: 0.15,  // s paused on the last frame (chrome)
   frameW: 560, frameH: 672,
   winH: 1.8,         // world units covered by the frame height (bust is 1.6 tall)
   scale: 1.2,        // must match hero3d.js
