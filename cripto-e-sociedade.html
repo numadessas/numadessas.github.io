@@ -354,7 +354,7 @@
   .brand svg { height: 26px; width: auto; }
   .sec { position: fixed; left: 1.25rem; bottom: 1.1rem; z-index: 50; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lilac); }
   @media (max-width: 600px) { .sec { display: none; } }
-  .menu { position: fixed; top: 0.85rem; right: 1.25rem; z-index: 60; }
+  .menu { position: fixed; top: 0.85rem; right: 1.25rem; z-index: 60; display: flex; gap: .5rem; }
   .menu-btn { display: flex; align-items: center; gap: .5rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
     color: var(--light-grey); background: rgba(10,10,10,.6); border: 1px solid rgba(255,255,255,.18); padding: .55rem .9rem; cursor: pointer; backdrop-filter: blur(8px); }
   .menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--orange); color: var(--orange); }
@@ -363,6 +363,16 @@
   .menu-panel { position: absolute; top: calc(100% + .5rem); right: 0; width: min(380px, calc(100vw - 2.5rem)); max-height: 78vh; overflow-y: auto;
     background: rgba(17,17,17,.97); border: 1px solid rgba(115,69,120,.5); display: none; padding: .5rem 0; box-shadow: 0 24px 60px -20px rgba(0,0,0,.9); }
   .menu-panel.open { display: block; }
+  .lang-switch { position: relative; }
+  .lang-btn { height: 100%; }
+  .lang-btn svg { width: 15px; height: 15px; display: block; }
+  .lang-menu { position: absolute; top: calc(100% + .5rem); right: 0; min-width: 148px; display: none; flex-direction: column;
+    background: rgba(17,17,17,.97); border: 1px solid rgba(115,69,120,.5); box-shadow: 0 24px 60px -20px rgba(0,0,0,.9); }
+  .lang-menu.open { display: flex; }
+  .lang-menu button { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-align: left; padding: .65rem .95rem;
+    background: transparent; border: 0; color: var(--light-grey); cursor: pointer; }
+  .lang-menu button:hover { background: rgba(255,255,255,.06); color: var(--white); }
+  .lang-menu button.active { color: var(--orange); }
   .menu-group { padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.06); }
   .menu-group:last-child { border-bottom: 0; }
   .menu-group h4 { font-family: var(--font-mono); font-weight: 400; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lilac); padding: .45rem 1rem .3rem; }
@@ -390,7 +400,17 @@
     </svg></a>
 <div class="sec" id="sec"></div>
 <div class="menu" id="menu">
-  <button class="menu-btn" id="menu-btn" aria-haspopup="true" aria-expanded="false">Seções <span class="caret">&#9662;</span></button>
+  <div class="lang-switch" id="lang-switch">
+    <button class="menu-btn lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Mudar idioma">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
+      <span id="lang-current">PT</span> <span class="caret">&#9662;</span>
+    </button>
+    <div class="lang-menu" id="lang-menu">
+      <button data-lang="en" lang="en">English</button>
+      <button data-lang="pt" lang="pt-BR">Português</button>
+    </div>
+  </div>
+  <button class="menu-btn" id="menu-btn" aria-haspopup="true" aria-expanded="false"><span id="menu-label">Seções</span> <span class="caret">&#9662;</span></button>
   <nav class="menu-panel" id="menu-panel" aria-label="Seções da aula"></nav>
 </div>
 <div class="hud">
@@ -409,13 +429,13 @@
   <div class="deco-fade"></div>
   <a class="credit3d" href="https://sketchfab.com/Tycho_Magnetic_Anomaly" target="_blank" rel="noopener">3D: Cube Cascade · Tycho Magnetic Anomaly ↗</a>
   <div class="inner">
-    <div class="label rv">Aula · Ciência da Computação</div>
-    <h1 class="banner rv d1" style="font-size:clamp(2.4rem,8.6vw,8.2rem)">CRIPTO &amp;<br>SOCIEDADE<span class="accent">.</span></h1>
+    <div class="label rv" data-i18n="t001">Aula · Ciência da Computação</div>
+    <h1 class="banner rv d1" style="font-size:clamp(2.4rem,8.6vw,8.2rem)" data-i18n="t002">CRIPTO &amp;<br>SOCIEDADE<span class="accent">.</span></h1>
     <div class="pills rv d2">
-      <span class="pill p-o">Pensamento crítico</span>
+      <span class="pill p-o" data-i18n="t003">Pensamento crítico</span>
       <span class="pill p-g">Cypherpunks</span>
-      <span class="pill p-p">Economia política</span>
-      <span class="pill p-o">Comunidades virtuais</span>
+      <span class="pill p-p" data-i18n="t004">Economia política</span>
+      <span class="pill p-o" data-i18n="t005">Comunidades virtuais</span>
     </div>
   </div>
 </section>
@@ -430,16 +450,16 @@
     camera-orbit="0deg 80deg 2.5m" field-of-view="30deg" style="--poster-color: transparent;"></model-viewer>
   <div class="inner">
     <div class="me-text">
-      <div class="label rv">Oi, eu sou</div>
+      <div class="label rv" data-i18n="t006">Oi, eu sou</div>
       <h2 class="banner rv d1" style="font-size:clamp(3.5rem,11vw,9rem)">NUMA<span class="accent">.</span></h2>
       <ul class="bullets rv d2" style="margin-top:1.75rem">
-        <li><strong>Designer, criptoartista, pesquisadora e educadora</strong></li>
-        <li><strong>Mestra em Design (UFPE)</strong></li>
-        <li><strong>Head of Community</strong> no Instituto Web3EduBrasil</li>
+        <li><strong data-i18n="t007">Designer, criptoartista, pesquisadora e educadora</strong></li>
+        <li><strong data-i18n="t008">Mestra em Design (UFPE)</strong></li>
+        <li data-i18n="t009"><strong>Head of Community</strong> no Instituto Web3EduBrasil</li>
       </ul>
       <div class="stats rv d3" style="margin-top:1.5rem">
-        <div class="stat"><div class="n">+12</div><div class="l">anos em design</div></div>
-        <div class="stat"><div class="n">+4</div><div class="l">anos em Web3</div></div>
+        <div class="stat"><div class="n" data-i18n="t010">+12</div><div class="l" data-i18n="t011">anos em design</div></div>
+        <div class="stat"><div class="n" data-i18n="t012">+4</div><div class="l" data-i18n="t013">anos em Web3</div></div>
       </div>
       <div class="affil-row rv d4">
 <a href="https://news.tezoscommons.org/tezos-community-rewards-march-2026-c4c7e7d05ab5" target="_blank" rel="noopener" class="affil-badge">
@@ -471,7 +491,7 @@
         </div>
         <div class="affil-badge-text">
           <div class="affil-badge-title">SuperteamBR</div>
-          <div class="affil-badge-role">Membra</div>
+          <div class="affil-badge-role" data-i18n="t014">Membra</div>
         </div>
       </a>
 <a href="https://x.com/Team1BR" target="_blank" rel="noopener" class="affil-badge">
@@ -480,7 +500,7 @@
         </div>
         <div class="affil-badge-text">
           <div class="affil-badge-title">team1</div>
-          <div class="affil-badge-role">Membra</div>
+          <div class="affil-badge-role" data-i18n="t014">Membra</div>
         </div>
       </a>
       </div>
@@ -495,13 +515,13 @@
     <div>
       <div class="rv"><img class="logo-w3e" src="/assets/img/aulas/web3edubrasil-horizontal-cor.webp" alt="Instituto Web3EduBrasil" width="1774" height="402"></div>
       <div class="label rv d1" style="margin-bottom:1rem">Head of Community &amp; Mentor</div>
-      <p class="lede rv d2">Comunidade de <strong>aprendizado livre</strong> dedicada à educação e adoção da Web3 no Brasil.</p>
+      <p class="lede rv d2" data-i18n="t015">Comunidade de <strong>aprendizado livre</strong> dedicada à educação e adoção da Web3 no Brasil.</p>
       <div class="links rv d2" style="margin-top:1.5rem"><a class="btn" href="https://www.web3edubrasil.org/" target="_blank" rel="noopener">web3edubrasil.org ↗</a></div>
     </div>
     <div class="cols rv d3" style="gap:.75rem">
-      <div class="card"><h3>Mentorias</h3><p>Com valor simbólico de inscrição, duração de 3 meses. Diversas áreas: Introdução à web3, programação, cibersegurança, direito, carreira, etc…</p></div>
-      <div class="card g"><h3>Eventos</h3><p>Aulões mensais, Semana Verde, WEB3 PE, Web3Experts e participações em eventos externos.</p></div>
-      <div class="card p"><h3>Comunidade</h3><p>Networking e grupos de estudos em diversas plataformas, como Discord, WhatsApp, LinkedIn, YouTube, etc.</p></div>
+      <div class="card"><h3 data-i18n="t016">Mentorias</h3><p data-i18n="t017">Com valor simbólico de inscrição, duração de 3 meses. Diversas áreas: Introdução à web3, programação, cibersegurança, direito, carreira, etc…</p></div>
+      <div class="card g"><h3 data-i18n="t018">Eventos</h3><p data-i18n="t019">Aulões mensais, Semana Verde, WEB3 PE, Web3Experts e participações em eventos externos.</p></div>
+      <div class="card p"><h3 data-i18n="t020">Comunidade</h3><p data-i18n="t021">Networking e grupos de estudos em diversas plataformas, como Discord, WhatsApp, LinkedIn, YouTube, etc.</p></div>
     </div>
   </div>
 </section>
@@ -510,12 +530,12 @@
 <section class="slide grain" data-sec="Abertura">
   <div class="bg-hero"></div>
   <div class="inner">
-    <div class="label rv">Mão pra cima</div>
-    <h2 class="title rv d1">Quem aqui<br>tem <span class="g">cripto</span><span class="accent">?</span></h2>
+    <div class="label rv" data-i18n="t022">Mão pra cima</div>
+    <h2 class="title rv d1" data-i18n="t023">Quem aqui<br>tem <span class="g">cripto</span><span class="accent">?</span></h2>
     <div class="cols c3 rv d2">
-      <div class="card"><div class="k">01</div><h3>Já teve ou tem?</h3></div>
-      <div class="card g"><div class="k">02</div><h3>Como adquiriu?</h3></div>
-      <div class="card p"><div class="k">03</div><h3>Guarda as próprias chaves?</h3></div>
+      <div class="card"><div class="k">01</div><h3 data-i18n="t024">Já teve ou tem?</h3></div>
+      <div class="card g"><div class="k">02</div><h3 data-i18n="t025">Como adquiriu?</h3></div>
+      <div class="card p"><div class="k">03</div><h3 data-i18n="t026">Guarda as próprias chaves?</h3></div>
     </div>
   </div>
 </section>
@@ -524,20 +544,20 @@
 <section class="slide" data-sec="Abertura" data-title="Onde estão as criptos">
   <div class="bg-soft"></div>
   <div class="inner">
-    <div class="label rv">No Brasil, quem já colocou dinheiro em cripto usou…</div>
+    <div class="label rv" data-i18n="t027">No Brasil, quem já colocou dinheiro em cripto usou…</div>
     <div class="bars rv d1">
-      <div class="bar"><span class="bl">App do banco</span><span class="track"><span class="fill" style="--v:83%"></span></span><span class="bv">83%</span></div>
-      <div class="bar g"><span class="bl">Carteira própria</span><span class="track"><span class="fill" style="--v:26%"></span></span><span class="bv">26%*</span></div>
-      <div class="bar p"><span class="bl">Corretora</span><span class="track"><span class="fill" style="--v:20%"></span></span><span class="bv">20%</span></div>
-      <div class="bar dim"><span class="bl">Fundo ou ETF</span><span class="track"><span class="fill" style="--v:18%"></span></span><span class="bv">18%</span></div>
+      <div class="bar"><span class="bl" data-i18n="t028">App do banco</span><span class="track"><span class="fill" style="--v:83%"></span></span><span class="bv">83%</span></div>
+      <div class="bar g"><span class="bl" data-i18n="t029">Carteira própria</span><span class="track"><span class="fill" style="--v:26%"></span></span><span class="bv">26%*</span></div>
+      <div class="bar p"><span class="bl" data-i18n="t030">Corretora</span><span class="track"><span class="fill" style="--v:20%"></span></span><span class="bv">20%</span></div>
+      <div class="bar dim"><span class="bl" data-i18n="t031">Fundo ou ETF</span><span class="track"><span class="fill" style="--v:18%"></span></span><span class="bv">18%</span></div>
     </div>
     <div class="stats rv d2">
-      <div class="stat"><div class="n" style="color:var(--orange)">29 mi</div><div class="l">de brasileiros já investiram em cripto</div></div>
-      <div class="stat"><div class="n">4,2×</div><div class="l">mais gente com cripto no banco do que numa exchange</div></div>
-      <div class="stat"><div class="n">4%</div><div class="l">da população já usou autocustódia</div></div>
-      <p class="why-self" style="align-self:center;flex:1 1 14rem;min-width:0;max-width:22ch;color:var(--green);font-size:clamp(1rem,1.8vw,1.4rem);line-height:1.3">Tempo, hardware, conhecimento, inglês: <strong>soberania é privilégio</strong>.</p>
+      <div class="stat"><div class="n" style="color:var(--orange)" data-i18n="t032">29 mi</div><div class="l" data-i18n="t033">de brasileiros já investiram em cripto</div></div>
+      <div class="stat"><div class="n" data-i18n="t034">4,2×</div><div class="l" data-i18n="t035">mais gente com cripto no banco do que numa exchange</div></div>
+      <div class="stat"><div class="n">4%</div><div class="l" data-i18n="t036">da população já usou autocustódia</div></div>
+      <p class="why-self" style="align-self:center;flex:1 1 14rem;min-width:0;max-width:22ch;color:var(--green);font-size:clamp(1rem,1.8vw,1.4rem);line-height:1.3" data-i18n="t037">Tempo, hardware, conhecimento, inglês: <strong>soberania é privilégio</strong>.</p>
     </div>
-    <div class="src"><a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener">Fonte: 2ª Pesquisa Nacional das Criptomoedas — Paradigma / Datafolha, 2026 ↗</a><br><span style="text-transform:none;letter-spacing:.04em">* Carteira própria: 26% no gráfico da p. 8 da pesquisa; na p. 13, a mesma pesquisa indica 23,4% como média nacional.</span></div>
+    <div class="src"><a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener" data-i18n="t038">Fonte: 2ª Pesquisa Nacional das Criptomoedas — Paradigma / Datafolha, 2026 ↗</a><br><span style="text-transform:none;letter-spacing:.04em" data-i18n="t039">* Carteira própria: 26% no gráfico da p. 8 da pesquisa; na p. 13, a mesma pesquisa indica 23,4% como média nacional.</span></div>
   </div>
 </section>
 
@@ -545,23 +565,23 @@
 <section class="slide" data-sec="Abertura" data-title="Renda de quem investe">
   <div class="bg-soft"></div>
   <div class="inner">
-    <div class="label rv">Quanto ganha quem já colocou dinheiro em cripto</div>
+    <div class="label rv" data-i18n="t040">Quanto ganha quem já colocou dinheiro em cripto</div>
     <div class="split" style="align-items:end">
       <div class="bars rv d1">
-        <div class="bar bar-head"><span class="bl">Renda (Salário Mínimo)</span><span></span><span class="bv">Percentual</span></div>
-        <div class="bar"><span class="bl">Até 1</span><span class="track"><span class="fill" style="--v:31.6%"></span></span><span class="bv">31,6</span></div>
-        <div class="bar"><span class="bl">1 a 2</span><span class="track"><span class="fill" style="--v:31.9%"></span></span><span class="bv">31,9</span></div>
-        <div class="bar"><span class="bl">2 a 3</span><span class="track"><span class="fill" style="--v:14.2%"></span></span><span class="bv">14,2</span></div>
-        <div class="bar dim"><span class="bl">3 a 5</span><span class="track"><span class="fill" style="--v:11.8%"></span></span><span class="bv">11,8</span></div>
-        <div class="bar dim"><span class="bl">Mais de 5</span><span class="track"><span class="fill" style="--v:10.6%"></span></span><span class="bv">10,6</span></div>
+        <div class="bar bar-head"><span class="bl" data-i18n="t041">Renda (Salário Mínimo)</span><span></span><span class="bv" data-i18n="t042">Percentual</span></div>
+        <div class="bar"><span class="bl" data-i18n="t043">Até 1</span><span class="track"><span class="fill" style="--v:31.6%"></span></span><span class="bv" data-i18n="t048">31,6</span></div>
+        <div class="bar"><span class="bl" data-i18n="t044">1 a 2</span><span class="track"><span class="fill" style="--v:31.9%"></span></span><span class="bv" data-i18n="t049">31,9</span></div>
+        <div class="bar"><span class="bl" data-i18n="t045">2 a 3</span><span class="track"><span class="fill" style="--v:14.2%"></span></span><span class="bv" data-i18n="t050">14,2</span></div>
+        <div class="bar dim"><span class="bl" data-i18n="t046">3 a 5</span><span class="track"><span class="fill" style="--v:11.8%"></span></span><span class="bv" data-i18n="t051">11,8</span></div>
+        <div class="bar dim"><span class="bl" data-i18n="t047">Mais de 5</span><span class="track"><span class="fill" style="--v:10.6%"></span></span><span class="bv" data-i18n="t052">10,6</span></div>
       </div>
       <div class="rv d2">
         <div class="stats" style="margin-top:0;flex-direction:column;gap:1.5rem">
-          <div class="stat"><div class="n" style="color:var(--orange)">77,6%</div><div class="l">deles ganham até 3 salários mínimos</div></div>
+          <div class="stat"><div class="n" style="color:var(--orange)" data-i18n="t057">77,6%</div><div class="l" data-i18n="t061">deles ganham até 3 salários mínimos</div></div>
         </div>
       </div>
     </div>
-    <div class="src"><a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener">2ª Pesquisa Nacional das Criptomoedas, 2026 ↗</a> · % da cripto-população</div>
+    <div class="src"><a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener" data-i18n="t062">2ª Pesquisa Nacional das Criptomoedas, 2026 ↗</a> <span data-i18n="t063">· % da cripto-população</span></div>
   </div>
 </section>
 
@@ -569,8 +589,8 @@
 <section class="slide grain" data-sec="Abertura" data-title="O que foi descentralizado?">
   <div class="bg-hero"></div>
   <div class="inner">
-    <p class="statement rv">Se a tecnologia é <em>descentralizada</em> mas o uso é <span class="o">centralizado</span>…</p>
-    <p class="q-big rv d2" style="margin-top:2rem;color:var(--light-grey)">o que exatamente foi <span class="hl">descentralizado?</span></p>
+    <p class="statement rv" data-i18n="t064">Se a tecnologia é <em>descentralizada</em> mas o uso é <span class="o">centralizado</span>…</p>
+    <p class="q-big rv d2" style="margin-top:2rem;color:var(--light-grey)" data-i18n="t065">o que exatamente foi <span class="hl">descentralizado?</span></p>
   </div>
 </section>
 
@@ -581,7 +601,7 @@
   <a class="credit3d" href="https://sketchfab.com/yakuphan" target="_blank" rel="noopener">3D: Laptop · yakuphan ↗</a>
   <div class="inner">
     <svg class="divnum fade" viewBox="0 0 400 200" aria-hidden="true"><text x="0" y="170" text-rendering="geometricPrecision">01</text></svg>
-    <h2 class="divtitle rv d1">A tecnologia<br><span class="g">não é neutra</span><span class="accent" style="color:var(--orange)">.</span></h2>
+    <h2 class="divtitle rv d1" data-i18n="t066">A tecnologia<br><span class="g">não é neutra</span><span class="accent" style="color:var(--orange)">.</span></h2>
   </div>
 </section>
 
@@ -589,12 +609,12 @@
 <section class="slide" data-sec="01 · Não é neutra">
   <div class="inner split">
     <div>
-      <p class="quote rv">Nenhuma mudança tecnológica, sozinha, produz transformações socioculturais profundas.</p>
-      <div class="src rv d1"><a class="srclink" href="https://nap.nationalacademies.org/read/166/chapter/5" target="_blank" rel="noopener">Kranzberg, 1989 ↗</a></div>
+      <p class="quote rv" data-i18n="t067">Nenhuma mudança tecnológica, sozinha, produz transformações socioculturais profundas.</p>
+      <div class="src rv d1"><a class="srclink" href="https://nap.nationalacademies.org/read/166/chapter/5" target="_blank" rel="noopener" data-i18n="t068">Kranzberg, 1989 ↗</a></div>
     </div>
     <div class="rv d2">
       <div class="label">Gomes, 2015</div>
-      <p class="statement" style="font-size:clamp(1.4rem,3vw,2.6rem);max-width:22ch">A informática é <em>incompleta</em>: é impossível descrever por algoritmos a solução completa de um <span class="o">problema social</span>.</p>
+      <p class="statement" style="font-size:clamp(1.4rem,3vw,2.6rem);max-width:22ch" data-i18n="t069">A informática é <em>incompleta</em>: é impossível descrever por algoritmos a solução completa de um <span class="o">problema social</span>.</p>
     </div>
   </div>
 </section>
@@ -604,15 +624,15 @@
   <div class="bg-soft"></div>
   <div class="inner">
     <div class="label rv"><a class="srclink" href="http://www.rheingold.com/vc/book/" target="_blank" rel="noopener">Rheingold · The Virtual Community (1993) ↗</a></div>
-    <h2 class="title rv d1">Promessas<br><span class="g">tecnológicas</span><span class="accent">.</span></h2>
+    <h2 class="title rv d1" data-i18n="t070">Promessas<br><span class="g">tecnológicas</span><span class="accent">.</span></h2>
     <div class="tl rv d2">
-      <div class="ev"><div class="y">Vapor</div></div>
-      <div class="ev"><div class="y">Eletricidade</div></div>
+      <div class="ev"><div class="y" data-i18n="t071">Vapor</div></div>
+      <div class="ev"><div class="y" data-i18n="t072">Eletricidade</div></div>
       <div class="ev"><div class="y">TV</div></div>
       <div class="ev"><div class="y">Internet</div></div>
-      <div class="ev"><div class="y">Cripto?</div></div>
+      <div class="ev"><div class="y" data-i18n="t073">Cripto?</div></div>
     </div>
-    <p class="statement rv d3" style="font-size:clamp(1.4rem,3vw,2.6rem);max-width:30ch;margin-top:2.75rem">A tecnologia sempre <em>se atualiza</em>, mas isso não quer dizer que a <span class="o">desigualdade social</span> melhora.</p>
+    <p class="statement rv d3" style="font-size:clamp(1.4rem,3vw,2.6rem);max-width:30ch;margin-top:2.75rem" data-i18n="t074">A tecnologia sempre <em>se atualiza</em>, mas isso não quer dizer que a <span class="o">desigualdade social</span> melhora.</p>
   </div>
 </section>
 
@@ -620,19 +640,19 @@
 <section class="slide" data-sec="01 · Não é neutra" data-title="Aceleracionismo">
   <div class="inner">
     <div class="label rv">Danowski &amp; Viveiros de Castro · Há mundo por vir? (2014)</div>
-    <h2 class="title rv d1" style="margin-bottom:1.5rem">Acelera<span class="g">cionismo</span><span class="accent">.</span></h2>
+    <h2 class="title rv d1" style="margin-bottom:1.5rem" data-i18n="t075">Acelera<span class="g">cionismo</span><span class="accent">.</span></h2>
     <div class="split" style="align-items:start">
       <ul class="bullets rv d2">
-        <li><strong>A ideia:</strong> acelerar o capitalismo até ele se esgotar e dar lugar a outro sistema (<strong>Nick Land</strong>)</li>
-        <li>Versão "de esquerda": o <strong>Manifesto Aceleracionista</strong> (Williams &amp; Srnicek, 2013), com automação total e renda básica</li>
-        <li>“É mais fácil imaginar o fim do mundo do que o fim do capitalismo” (Mark Fisher, <a class="srclink" href="https://autonomialiteraria.com.br/loja/realismo-capitalista/" target="_blank" rel="noopener"><em>Realismo Capitalista</em> ↗</a>)</li>
+        <li data-i18n="t076"><strong>A ideia:</strong> acelerar o capitalismo até ele se esgotar e dar lugar a outro sistema (<strong>Nick Land</strong>)</li>
+        <li data-i18n="t077">Versão "de esquerda": o <strong>Manifesto Aceleracionista</strong> (Williams &amp; Srnicek, 2013), com automação total e renda básica</li>
+        <li data-i18n="t078">“É mais fácil imaginar o fim do mundo do que o fim do capitalismo” (Mark Fisher, <a class="srclink" href="https://autonomialiteraria.com.br/loja/realismo-capitalista/" target="_blank" rel="noopener"><em>Realismo Capitalista</em> ↗</a>)</li>
       </ul>
       <div class="card g rv d3">
-        <div class="k">A crítica</div>
+        <div class="k" data-i18n="t079">A crítica</div>
         <ul style="margin-top:.6rem">
-          <li>Fé no progresso sem falar das <strong>condições materiais</strong>: energia, ambiente, geopolítica</li>
-          <li>Redução da jornada… "também em Bangladesh? quando?"</li>
-          <li>Ignora <strong>povos tradicionais</strong></li>
+          <li data-i18n="t080">Fé no progresso sem falar das <strong>condições materiais</strong>: energia, ambiente, geopolítica</li>
+          <li data-i18n="t081">Redução da jornada… "também em Bangladesh? quando?"</li>
+          <li data-i18n="t082">Ignora <strong>povos tradicionais</strong></li>
         </ul>
       </div>
     </div>
@@ -643,7 +663,7 @@
 <section class="slide grain" data-sec="01 · Não é neutra">
   <div class="bg-hero"></div>
   <div class="inner">
-    <p class="quote rv"><span style="color:var(--green)">Web 2.5:</span> Na prática, a Web3 ainda depende de plataformas da Web 2.0, como o X.</p>
+    <p class="quote rv" data-i18n="t083"><span style="color:var(--green)">Web 2.5:</span> Na prática, a Web3 ainda depende de plataformas da Web 2.0, como o X.</p>
   </div>
 </section>
 
@@ -652,7 +672,7 @@
   <div class="bg-soft"></div>
   <div class="inner">
     <svg class="divnum fade" viewBox="0 0 400 200" aria-hidden="true"><text x="0" y="170" text-rendering="geometricPrecision">02</text></svg>
-    <h2 class="divtitle rv d1">Cypherpunks<span style="color:var(--orange)">:</span><br><span class="g">de onde vem o sonho</span></h2>
+    <h2 class="divtitle rv d1" data-i18n="t084">Cypherpunks<span style="color:var(--orange)">:</span><br><span class="g">de onde vem o sonho</span></h2>
     <div class="pills rv d2"><span class="pill p-o">not your keys, not your coins</span><span class="pill p-g">trustless</span><span class="pill p-p">code is law</span></div>
   </div>
 </section>
@@ -660,18 +680,18 @@
 <!-- 13 · LINHA DO TEMPO -->
 <section class="slide" data-sec="02 · Cypherpunks">
   <div class="inner">
-    <div class="label rv">Cripto não nasceu em 2008</div>
+    <div class="label rv" data-i18n="t085">Cripto não nasceu em 2008</div>
     <div class="tl rv d1" style="grid-template-columns:repeat(4,1fr)">
-      <div class="ev"><div class="y">1979</div><div class="t"><strong>Ralph Merkle</strong> lança e patenteia a Árvore de Merkle</div></div>
-      <div class="ev"><div class="y">1982</div><div class="t"><a class="srclink" href="https://www2.seas.gwu.edu/~poorvi/Classes/CS381_2007/ChaumBlindSignatures.pdf" target="_blank" rel="noopener"><strong>David Chaum</strong> descreve os fundamentos da tecnologia blockchain ↗</a></div></div>
-      <div class="ev"><div class="y">1988</div><div class="t"><a class="srclink" href="https://www.cypherpunkbooks.com/book/the-crypto-anarchist-manifesto" target="_blank" rel="noopener"><strong>Timothy C. May</strong> publica o The Crypto Anarchist Manifesto ↗</a></div></div>
-      <div class="ev"><div class="y">1992</div><div class="t"><strong>Hughes</strong> envia o primeiro e-mail da lista de discussão Cypherpunk (21/09)</div></div>
+      <div class="ev"><div class="y">1979</div><div class="t" data-i18n="t086"><strong>Ralph Merkle</strong> lança e patenteia a Árvore de Merkle</div></div>
+      <div class="ev"><div class="y">1982</div><div class="t"><a class="srclink" href="https://www2.seas.gwu.edu/~poorvi/Classes/CS381_2007/ChaumBlindSignatures.pdf" target="_blank" rel="noopener" data-i18n="t087"><strong>David Chaum</strong> descreve os fundamentos da tecnologia blockchain ↗</a></div></div>
+      <div class="ev"><div class="y">1988</div><div class="t"><a class="srclink" href="https://www.cypherpunkbooks.com/book/the-crypto-anarchist-manifesto" target="_blank" rel="noopener" data-i18n="t088"><strong>Timothy C. May</strong> publica o The Crypto Anarchist Manifesto ↗</a></div></div>
+      <div class="ev"><div class="y">1992</div><div class="t" data-i18n="t089"><strong>Hughes</strong> envia o primeiro e-mail da lista de discussão Cypherpunk (21/09)</div></div>
     </div>
     <div class="tl row2 rv d2" style="grid-template-columns:repeat(4,1fr)">
-      <div class="ev"><div class="y">1993</div><div class="t">Os primórdios de prova de trabalho (PoW) são publicados por <strong>Cynthia Dwork</strong> e <strong>Moni Naor</strong></div></div>
-      <div class="ev"><div class="y">2006</div><div class="t"><strong>Julian Assange</strong> cria o WikiLeaks, que publica documentos vazados de governos e empresas</div></div>
-      <div class="ev"><div class="y">2008</div><div class="t"><a class="srclink" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener"><strong>Satoshi Nakamoto</strong> lança o white paper do Bitcoin ↗</a></div></div>
-      <div class="ev"><div class="y">2012</div><div class="t">Livro <strong>Cypherpunks</strong> (Assange et al.)</div></div>
+      <div class="ev"><div class="y">1993</div><div class="t" data-i18n="t090">Os primórdios de prova de trabalho (PoW) são publicados por <strong>Cynthia Dwork</strong> e <strong>Moni Naor</strong></div></div>
+      <div class="ev"><div class="y">2006</div><div class="t" data-i18n="t091"><strong>Julian Assange</strong> cria o WikiLeaks, que publica documentos vazados de governos e empresas</div></div>
+      <div class="ev"><div class="y">2008</div><div class="t"><a class="srclink" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener" data-i18n="t092"><strong>Satoshi Nakamoto</strong> lança o white paper do Bitcoin ↗</a></div></div>
+      <div class="ev"><div class="y">2012</div><div class="t" data-i18n="t093">Livro <strong>Cypherpunks</strong> (Assange et al.)</div></div>
     </div>
   </div>
 </section>
@@ -680,21 +700,21 @@
 <section class="slide" data-sec="02 · Cypherpunks" data-title="Três manifestos">
   <div class="bg-soft"></div>
   <div class="inner">
-    <div class="label rv">Três manifestos</div>
+    <div class="label rv" data-i18n="t094">Três manifestos</div>
     <div class="cols c3">
       <div class="card rv d1"><div class="k">Eric Hughes · 1993</div><h3><a class="srclink" href="https://www.cypherpunkbooks.com/book/a-cypherpunks-manifesto" target="_blank" rel="noopener">A Cypherpunk's Manifesto ↗</a></h3><ul>
-        <li>Privacidade é poder escolher o que revelar sobre si</li>
-        <li>Defende transações anônimas, como dinheiro em espécie</li>
-        <li>Propõe escrever e distribuir software livre para proteger a privacidade</li>
-      </ul><p class="att"><svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg><span>Reconhece que a privacidade depende da cooperação das outras pessoas.</span></p></div>
+        <li data-i18n="t095">Privacidade é poder escolher o que revelar sobre si</li>
+        <li data-i18n="t096">Defende transações anônimas, como dinheiro em espécie</li>
+        <li data-i18n="t097">Propõe escrever e distribuir software livre para proteger a privacidade</li>
+      </ul><p class="att"><svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg><span data-i18n="t098">Reconhece que a privacidade depende da cooperação das outras pessoas.</span></p></div>
       <div class="card g rv d2"><div class="k">Tim May · 1988</div><h3><a class="srclink" href="https://www.cypherpunkbooks.com/book/the-crypto-anarchist-manifesto" target="_blank" rel="noopener">The Crypto Anarchist Manifesto ↗</a></h3><ul>
-        <li>Comunicação e comércio anônimos, com a reputação no lugar do crédito</li>
-        <li>Prevê um Estado sem capacidade de vigiar e de cobrar impostos</li>
-      </ul><p class="att"><svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg><span>Sem impostos, como se financiam os serviços públicos, como esta universidade?</span></p></div>
-      <div class="card p rv d3"><div class="k">John Perry Barlow · 1996</div><h3><a class="srclink" href="https://www.cypherpunkbooks.com/book/a-declaration-of-the-independence-of-cyberspace" target="_blank" rel="noopener">Declaração de Independência do Ciberespaço ↗</a></h3><ul>
-        <li>Governos não teriam autoridade sobre o ciberespaço</li>
-        <li>O ciberespaço seria feito de ideias, não de matéria</li>
-      </ul><p class="att"><svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg><span>Em 2024, o X foi bloqueado no Brasil por não colaborar com a Justiça. O Estado continua tendo autoridade sobre plataformas.</span></p></div>
+        <li data-i18n="t099">Comunicação e comércio anônimos, com a reputação no lugar do crédito</li>
+        <li data-i18n="t100">Prevê um Estado sem capacidade de vigiar e de cobrar impostos</li>
+      </ul><p class="att"><svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg><span data-i18n="t101">Sem impostos, como se financiam os serviços públicos, como esta universidade?</span></p></div>
+      <div class="card p rv d3"><div class="k">John Perry Barlow · 1996</div><h3><a class="srclink" href="https://www.cypherpunkbooks.com/book/a-declaration-of-the-independence-of-cyberspace" target="_blank" rel="noopener" data-i18n="t102">Declaração de Independência do Ciberespaço ↗</a></h3><ul>
+        <li data-i18n="t103">Governos não teriam autoridade sobre o ciberespaço</li>
+        <li data-i18n="t104">O ciberespaço seria feito de ideias, não de matéria</li>
+      </ul><p class="att"><svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg><span data-i18n="t105">Em 2024, o X foi bloqueado no Brasil por não colaborar com a Justiça. O Estado continua tendo autoridade sobre plataformas.</span></p></div>
     </div>
   </div>
 </section>
@@ -705,11 +725,11 @@
   <div class="inner split">
     <div>
       <div class="label rv"><a class="srclink" href="https://www.researchgate.net/publication/359555739_Of_Cypherpunks_and_Sousveillance" target="_blank" rel="noopener">Anderson · Of Cypherpunks and Sousveillance (2022) ↗</a></div>
-      <p class="statement rv d1" style="font-size:clamp(1.6rem,3.6vw,3.2rem)">Proteger a <em>privacidade das pessoas comuns</em> e exigir <span class="o">transparência de quem tem poder</span>.</p>
+      <p class="statement rv d1" style="font-size:clamp(1.6rem,3.6vw,3.2rem)" data-i18n="t106">Proteger a <em>privacidade das pessoas comuns</em> e exigir <span class="o">transparência de quem tem poder</span>.</p>
       <ul class="bullets rv d2" style="margin-top:1.75rem">
-        <li>Privacidade × segredo = <strong>relação de poder</strong></li>
-        <li>Meta e Google são <strong>"buracos negros"</strong>: coletam tudo, não vazam nada</li>
-        <li>Resposta: proteger seus dados + <strong>vigiar de baixo pra cima</strong> (sousveillance)</li>
+        <li data-i18n="t107">Privacidade × segredo = <strong>relação de poder</strong></li>
+        <li data-i18n="t108">Meta e Google são <strong>"buracos negros"</strong>: coletam tudo, não vazam nada</li>
+        <li data-i18n="t109">Resposta: proteger seus dados + <strong>vigiar de baixo pra cima</strong> (sousveillance)</li>
       </ul>
     </div>
     <svg class="diag rv d3" viewBox="0 0 400 360" aria-label="Diagrama de fluxo de informação: buraco negro">
@@ -725,8 +745,8 @@
         <line x1="20" y1="180" x2="122" y2="180"/><line x1="380" y1="180" x2="278" y2="180"/>
         <line x1="30" y1="320" x2="140" y2="232"/><line x1="370" y1="320" x2="260" y2="232"/>
       </g>
-      <g font-size="11"><text x="8" y="30">seus dados</text><text x="300" y="30">metadados</text><text x="8" y="168">buscas</text><text x="320" y="168">mensagens</text><text x="8" y="345">localização</text><text x="305" y="345">transações</text></g>
-      <text x="200" y="282" text-anchor="middle" font-size="12" style="fill:#93FF78">entra tudo · não sai nada</text>
+      <g font-size="11"><text x="8" y="30" data-i18n="t110">seus dados</text><text x="300" y="30" data-i18n="t111">metadados</text><text x="8" y="168" data-i18n="t112">buscas</text><text x="320" y="168" data-i18n="t113">mensagens</text><text x="8" y="345" data-i18n="t114">localização</text><text x="305" y="345" data-i18n="t115">transações</text></g>
+      <text x="200" y="282" text-anchor="middle" font-size="12" style="fill:#93FF78" data-i18n="t116">entra tudo · não sai nada</text>
     </svg>
   </div>
 </section>
@@ -738,8 +758,8 @@
   <a class="credit3d" href="https://sketchfab.com/deathcow" target="_blank" rel="noopener">3D: Money Effect · vicente betoret ferrero ↗</a>
   <div class="inner">
     <svg class="divnum fade" viewBox="0 0 400 200" aria-hidden="true"><text x="0" y="170" text-rendering="geometricPrecision">03</text></svg>
-    <h2 class="divtitle rv d1">Economia<br><span class="g">política</span><span style="color:var(--orange)">.</span></h2>
-    <p class="lede rv d2" style="margin-top:1.5rem">Não existe economia sem política. <strong>Todo protocolo econômico é também um arranjo de poder.</strong></p>
+    <h2 class="divtitle rv d1" data-i18n="t117">Economia<br><span class="g">política</span><span style="color:var(--orange)">.</span></h2>
+    <p class="lede rv d2" style="margin-top:1.5rem" data-i18n="t118">Não existe economia sem política. <strong>Todo protocolo econômico é também um arranjo de poder.</strong></p>
   </div>
 </section>
 
@@ -747,12 +767,12 @@
 <section class="slide grain" data-sec="03 · Economia política">
   <div class="bg-hero"></div>
   <div class="inner">
-    <div class="label rv">As quatro perguntas</div>
+    <div class="label rv" data-i18n="t119">As quatro perguntas</div>
     <div class="cols c4">
-      <div class="card rv d1"><div class="k">01</div><h3>Quem produz o valor?</h3></div>
-      <div class="card g rv d1"><div class="k">02</div><h3>Quem toma as decisões?</h3></div>
-      <div class="card p rv d2"><div class="k">03</div><h3>Quem fica com o lucro?</h3></div>
-      <div class="card rv d2"><div class="k">04</div><h3>Quem assume o risco?</h3></div>
+      <div class="card rv d1"><div class="k">01</div><h3 data-i18n="t120">Quem produz o valor?</h3></div>
+      <div class="card g rv d1"><div class="k">02</div><h3 data-i18n="t121">Quem toma as decisões?</h3></div>
+      <div class="card p rv d2"><div class="k">03</div><h3 data-i18n="t122">Quem fica com o lucro?</h3></div>
+      <div class="card rv d2"><div class="k">04</div><h3 data-i18n="t123">Quem assume o risco?</h3></div>
     </div>
   </div>
 </section>
@@ -761,13 +781,13 @@
 <section class="slide" data-sec="03 · Quem lucra?">
   <div class="inner split">
     <div>
-      <div class="label rv"><a class="srclink" href="https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html" target="_blank" rel="noopener">BitInfoCharts (abr. 2025) ↗</a></div>
-      <div class="stats rv d1" style="margin-top:0"><div class="stat"><div class="n" style="font-size:clamp(2.4rem,5.6vw,4.8rem)">Menos de 2%</div><div class="l">dos endereços possuem mais<br>de 1 BTC</div></div></div>
+      <div class="label rv"><a class="srclink" href="https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html" target="_blank" rel="noopener" data-i18n="t124">BitInfoCharts (abr. 2025) ↗</a></div>
+      <div class="stats rv d1" style="margin-top:0"><div class="stat"><div class="n" style="font-size:clamp(2.4rem,5.6vw,4.8rem)" data-i18n="t125">Menos de 2%</div><div class="l" data-i18n="t126">dos endereços possuem mais<br>de 1 BTC</div></div></div>
       <ul class="bullets rv d2" style="margin-top:1.75rem">
-        <li>Carteiras com + de 100 BTC são <strong>0,03%</strong> do total</li>
-        <li>A acumulação está na <strong>origem</strong> da rede</li>
-        <li>Quem entra hoje chega sempre <strong>"atrasado"</strong></li>
-        <li><strong>Endereço ≠ pessoa</strong></li>
+        <li data-i18n="t127">Carteiras com + de 100 BTC são <strong data-i18n="t060">0,03%</strong> do total</li>
+        <li data-i18n="t128">A acumulação está na <strong>origem</strong> da rede</li>
+        <li data-i18n="t129">Quem entra hoje chega sempre <strong>"atrasado"</strong></li>
+        <li><strong data-i18n="t130">Endereço ≠ pessoa</strong></li>
       </ul>
     </div>
     <div class="waffle rv d2" id="waffle" style="grid-template-columns:repeat(25,1fr)"></div>
@@ -778,16 +798,16 @@
 <section class="slide" data-sec="03 · Quem lucra?">
   <div class="bg-soft"></div>
   <div class="inner">
-    <div class="label rv"><a class="srclink" href="https://autonomialiteraria.com.br/loja/bitcoin-a-utopia-tecnocratica-do-dinheiro-apolitico/" target="_blank" rel="noopener">Paraná · Bitcoin: a utopia tecnocrática do dinheiro apolítico (2020) ↗</a></div>
-    <h2 class="title rv d1">Isso é<br><span class="g">dinheiro</span><span class="accent">?</span></h2>
+    <div class="label rv"><a class="srclink" href="https://autonomialiteraria.com.br/loja/bitcoin-a-utopia-tecnocratica-do-dinheiro-apolitico/" target="_blank" rel="noopener" data-i18n="t131">Paraná · Bitcoin: a utopia tecnocrática do dinheiro apolítico (2020) ↗</a></div>
+    <h2 class="title rv d1" data-i18n="t132">Isso é<br><span class="g">dinheiro</span><span class="accent">?</span></h2>
     <div class="cols c3 rv d2">
-      <div class="card"><h3>Unidade de conta</h3><p>Os preços do dia a dia não são definidos em BTC.</p></div>
-      <div class="card g"><h3>Meio de troca</h3><p>Instável demais pro dia a dia.</p></div>
-      <div class="card p"><h3>Reserva de valor</h3><p>O uso especulativo predomina sobre o uso como dinheiro.</p></div>
+      <div class="card"><h3 data-i18n="t133">Unidade de conta</h3><p data-i18n="t134">Os preços do dia a dia não são definidos em BTC.</p></div>
+      <div class="card g"><h3 data-i18n="t135">Meio de troca</h3><p data-i18n="t136">Instável demais pro dia a dia.</p></div>
+      <div class="card p"><h3 data-i18n="t137">Reserva de valor</h3><p data-i18n="t138">O uso especulativo predomina sobre o uso como dinheiro.</p></div>
     </div>
     <ul class="bullets rv d3" style="margin-top:2rem">
-      <li><strong>Paradoxo:</strong> quanto mais parece dinheiro, menos "disruptivo"</li>
-      <li>O crescimento das <strong>stablecoins</strong> (lastro em dólar) indica a necessidade de lastro em moeda estatal</li>
+      <li data-i18n="t139"><strong>Paradoxo:</strong> quanto mais parece dinheiro, menos "disruptivo"</li>
+      <li data-i18n="t140">O crescimento das <strong>stablecoins</strong> (lastro em dólar) indica a necessidade de lastro em moeda estatal</li>
     </ul>
   </div>
 </section>
@@ -797,11 +817,11 @@
   <div class="inner split" style="grid-template-columns:.85fr 1.15fr">
     <div>
       <div class="label rv">Trustless?</div>
-      <h2 class="title rv d1" style="font-size:clamp(1.7rem,3.4vw,3rem)">A confiança passa para<br><span class="g">outros intermediários</span><span class="accent">.</span></h2>
+      <h2 class="title rv d1" style="font-size:clamp(1.7rem,3.4vw,3rem)" data-i18n="t141">A confiança passa para<br><span class="g">outros intermediários</span><span class="accent">.</span></h2>
       <ul class="bullets rv d2">
-        <li>Dinheiro é <strong>instituição social e política</strong></li>
-        <li>Com "1 token = 1 voto", quem tem mais tokens tem mais <strong>poder de decisão</strong>: na BonkDAO, quem comprou votos retirou o dinheiro do caixa da DAO</li>
-        <li>Arranjo institucional é <strong>escolha de projeto</strong></li>
+        <li data-i18n="t142">Dinheiro é <strong>instituição social e política</strong></li>
+        <li data-i18n="t143">Com "1 token = 1 voto", quem tem mais tokens tem mais <strong>poder de decisão</strong>: na BonkDAO, quem comprou votos retirou o dinheiro do caixa da DAO</li>
+        <li data-i18n="t144">Arranjo institucional é <strong>escolha de projeto</strong></li>
       </ul>
     </div>
     <svg class="diag rv d3" viewBox="0 0 400 380" aria-label="Para onde a confiança se desloca" style="max-width:none;max-height:78vh">
@@ -810,13 +830,13 @@
         <line x1="200" y1="190" x2="65" y2="290"/><line x1="200" y1="190" x2="55" y2="125"/>
       </g>
       <circle cx="200" cy="190" r="52" fill="#ee6f22"/>
-      <text x="200" y="195" text-anchor="middle" font-size="14" style="fill:#0a0a0a;font-weight:700">confiança</text>
+      <text x="200" y="195" text-anchor="middle" font-size="14" style="fill:#0a0a0a;font-weight:700" data-i18n="t145">confiança</text>
       <g font-size="12">
         <circle cx="200" cy="44" r="7" fill="#93FF78"/><text x="200" y="24" text-anchor="middle">exchanges</text>
-        <circle cx="345" cy="125" r="7" fill="#b87fbf"/><text x="345" y="105" text-anchor="middle">emissores de</text><text x="345" y="152" text-anchor="middle">stablecoin</text>
-        <circle cx="335" cy="290" r="7" fill="#93FF78"/><text x="335" y="318" text-anchor="middle">pools de</text><text x="335" y="334" text-anchor="middle">mineração</text>
-        <circle cx="65" cy="290" r="7" fill="#b87fbf"/><text x="65" y="318" text-anchor="middle">lojas de app</text>
-        <circle cx="55" cy="125" r="7" fill="#93FF78"/><text x="55" y="105" text-anchor="middle">mantenedores</text><text x="55" y="152" text-anchor="middle">do software</text>
+        <circle cx="345" cy="125" r="7" fill="#b87fbf"/><text x="345" y="105" text-anchor="middle" data-i18n="t146">emissores de</text><text x="345" y="152" text-anchor="middle" data-i18n="stc">stablecoin</text>
+        <circle cx="335" cy="290" r="7" fill="#93FF78"/><text x="335" y="318" text-anchor="middle" data-i18n="t147">pools de</text><text x="335" y="334" text-anchor="middle" data-i18n="t148">mineração</text>
+        <circle cx="65" cy="290" r="7" fill="#b87fbf"/><text x="65" y="318" text-anchor="middle" data-i18n="t149">lojas de app</text>
+        <circle cx="55" cy="125" r="7" fill="#93FF78"/><text x="55" y="105" text-anchor="middle" data-i18n="t150">mantenedores</text><text x="55" y="152" text-anchor="middle" data-i18n="t151">do software</text>
       </g>
     </svg>
   </div>
@@ -826,19 +846,19 @@
 <section class="slide" data-sec="03 · Quem assume o risco?">
   <div class="inner split" style="grid-template-columns:1.45fr .55fr">
     <div>
-      <div class="label rv">O gap de gênero</div>
+      <div class="label rv" data-i18n="t152">O gap de gênero</div>
       <div class="bars big rv d1">
-        <div class="bar"><span class="bl">Conhecem · homens</span><span class="track"><span class="fill" style="--v:74.6%"></span></span><span class="bv">74,6</span></div>
-        <div class="bar p"><span class="bl">Conhecem · mulheres</span><span class="track"><span class="fill" style="--v:58.9%"></span></span><span class="bv">58,9</span></div>
-        <div class="bar"><span class="bl">Investiram · homens</span><span class="track"><span class="fill" style="--v:23.6%"></span></span><span class="bv">23,6</span></div>
-        <div class="bar p"><span class="bl">Investiram · mulheres</span><span class="track"><span class="fill" style="--v:11.3%"></span></span><span class="bv">11,3</span></div>
+        <div class="bar"><span class="bl" data-i18n="t153">Conhecem · homens</span><span class="track"><span class="fill" style="--v:74.6%"></span></span><span class="bv" data-i18n="t053">74,6</span></div>
+        <div class="bar p"><span class="bl" data-i18n="t154">Conhecem · mulheres</span><span class="track"><span class="fill" style="--v:58.9%"></span></span><span class="bv" data-i18n="t054">58,9</span></div>
+        <div class="bar"><span class="bl" data-i18n="t155">Investiram · homens</span><span class="track"><span class="fill" style="--v:23.6%"></span></span><span class="bv" data-i18n="t055">23,6</span></div>
+        <div class="bar p"><span class="bl" data-i18n="t156">Investiram · mulheres</span><span class="track"><span class="fill" style="--v:11.3%"></span></span><span class="bv" data-i18n="t056">11,3</span></div>
       </div>
-      <div class="src"><a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener">Pesquisa Nacional, 2026 ↗</a> · % de cada grupo</div>
+      <div class="src"><a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener" data-i18n="t157">Pesquisa Nacional, 2026 ↗</a> <span data-i18n="t158">· % de cada grupo</span></div>
     </div>
     <div class="stats rv d2 compact" style="flex-direction:column;gap:1rem">
-      <div class="stat"><div class="n">2,1×</div><div class="l">mais chance de um homem ter investido</div></div>
-      <div class="stat"><div class="n">34,2%</div><div class="l">da cripto-população são mulheres</div></div>
-      <div class="stat"><div class="n">85%</div><div class="l">do público do Bitcoin é masculino (Coin.Dance)</div></div>
+      <div class="stat"><div class="n" data-i18n="t059">2,1×</div><div class="l" data-i18n="t159">mais chance de um homem ter investido</div></div>
+      <div class="stat"><div class="n" data-i18n="t058">34,2%</div><div class="l" data-i18n="t160">da cripto-população são mulheres</div></div>
+      <div class="stat"><div class="n">85%</div><div class="l" data-i18n="t161">do público do Bitcoin é masculino (Coin.Dance)</div></div>
     </div>
   </div>
 </section>
@@ -848,12 +868,12 @@
   <div class="bg-hero"></div>
   <div class="inner">
     <div>
-      <div class="label rv">A promessa</div>
-      <h2 class="title rv d1" style="font-size:clamp(1.9rem,4.4vw,4rem)">Enriquecimento<br><span class="g">fácil</span><span class="accent">?</span></h2>
+      <div class="label rv" data-i18n="t162">A promessa</div>
+      <h2 class="title rv d1" style="font-size:clamp(1.9rem,4.4vw,4rem)" data-i18n="t163">Enriquecimento<br><span class="g">fácil</span><span class="accent">?</span></h2>
       <ul class="bullets rv d2">
-        <li><strong>Neoliberalismo:</strong> menos Estado, mais poder para a iniciativa privada</li>
-        <li>Prega <strong>individualismo</strong> e <strong>dinheirismo</strong>: o sucesso (e o prejuízo) é só seu</li>
-        <li>Bitcoin, "filho rebelde do neoliberalismo e da internet" (Paraná)</li>
+        <li data-i18n="t164"><strong>Neoliberalismo:</strong> menos Estado, mais poder para a iniciativa privada</li>
+        <li data-i18n="t165">Prega <strong>individualismo</strong> e <strong>dinheirismo</strong>: o sucesso (e o prejuízo) é só seu</li>
+        <li data-i18n="t166">Bitcoin, "filho rebelde do neoliberalismo e da internet" (Paraná)</li>
       </ul>
     </div>
   </div>
@@ -863,21 +883,21 @@
 <section class="slide grain" data-sec="03 · Casos reais">
   <div class="bg-hero"></div>
   <div class="inner">
-    <div class="label rv">A tecnologia é distribuída. O poder, não.</div>
-    <h2 class="title rv d1" style="margin-bottom:1.25rem;font-size:clamp(1.9rem,4.2vw,3.6rem)">Descentralizado <span class="g">pra quem</span><span class="accent">?</span></h2>
+    <div class="label rv" data-i18n="t167">A tecnologia é distribuída. O poder, não.</div>
+    <h2 class="title rv d1" style="margin-bottom:1.25rem;font-size:clamp(1.9rem,4.2vw,3.6rem)" data-i18n="t168">Descentralizado <span class="g">pra quem</span><span class="accent">?</span></h2>
     <div class="cases">
     <div class="cols c2" style="gap:.9rem">
-      <div class="card rv d1"><div class="k"><a class="srclink" href="https://valor.globo.com/financas/criptomoedas/noticia/2024/09/10/nubank-encerra-a-compra-e-venda-de-nucoin-e-surpreende-usurios.ghtml" target="_blank" rel="noopener">Nubank · 2024 ↗</a></div><h3>Nucoin</h3><p>Programa com <strong>16 mi de usuários</strong>. Por e-mail, a negociação é <strong>suspensa na hora</strong> e o token vira pontos de fidelidade. Quem decide é o banco, não o protocolo.</p></div>
-      <div class="card g rv d2"><div class="k"><a class="srclink" href="https://www.binance.com/pt-BR/square/post/07-06-2026-bonkdao-says-malicious-governance-vote-drained-about-20-million-in-bonk-from-treasury-341929967780210" target="_blank" rel="noopener">Governança · 2026 ↗</a></div><h3>BonkDAO</h3><p>~US$ 4,4 mi em votos comprados, 7 carteiras votando, <strong>~US$ 20 mi drenados</strong>. Tudo dentro das regras.</p></div>
-      <div class="card p rv d3"><div class="k"><a class="srclink" href="https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html" target="_blank" rel="noopener">Distribuição ↗</a></div><h3>Bitcoin</h3><p><strong>Menos de 2% dos endereços</strong> possuem mais de 1 BTC; carteiras com + de 100 BTC são <strong>0,03%</strong> do total.</p></div>
-      <div class="card rv d4"><div class="k"><a class="srclink" href="https://www.bbc.com/portuguese/articles/ckg0gle8ydeo" target="_blank" rel="noopener">Poder político · 2025 ↗</a></div><h3>Milei e a $LIBRA</h3><p>Um post do presidente leva o token a <strong>US$ 4 bi</strong>; poucas carteiras sacam <strong>~US$ 90 mi</strong>. Prejuízo de pelo menos US$ 100 mi.</p></div>
+      <div class="card rv d1"><div class="k"><a class="srclink" href="https://valor.globo.com/financas/criptomoedas/noticia/2024/09/10/nubank-encerra-a-compra-e-venda-de-nucoin-e-surpreende-usurios.ghtml" target="_blank" rel="noopener">Nubank · 2024 ↗</a></div><h3>Nucoin</h3><p data-i18n="t169">Programa com <strong>16 mi de usuários</strong>. Por e-mail, a negociação é <strong>suspensa na hora</strong> e o token vira pontos de fidelidade. Quem decide é o banco, não o protocolo.</p></div>
+      <div class="card g rv d2"><div class="k"><a class="srclink" href="https://www.binance.com/pt-BR/square/post/07-06-2026-bonkdao-says-malicious-governance-vote-drained-about-20-million-in-bonk-from-treasury-341929967780210" target="_blank" rel="noopener" data-i18n="t170">Governança · 2026 ↗</a></div><h3>BonkDAO</h3><p data-i18n="t171">~US$ 4,4 mi em votos comprados, 7 carteiras votando, <strong>~US$ 20 mi drenados</strong>. Tudo dentro das regras.</p></div>
+      <div class="card p rv d3"><div class="k"><a class="srclink" href="https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html" target="_blank" rel="noopener" data-i18n="t172">Distribuição ↗</a></div><h3>Bitcoin</h3><p data-i18n="t173"><strong>Menos de 2% dos endereços</strong> possuem mais de 1 BTC; carteiras com + de 100 BTC são <strong data-i18n="t060">0,03%</strong> do total.</p></div>
+      <div class="card rv d4"><div class="k"><a class="srclink" href="https://www.bbc.com/portuguese/articles/ckg0gle8ydeo" target="_blank" rel="noopener" data-i18n="t174">Poder político · 2025 ↗</a></div><h3 data-i18n="t175">Milei e a $LIBRA</h3><p data-i18n="t176">Um post do presidente leva o token a <strong>US$ 4 bi</strong>; poucas carteiras sacam <strong>~US$ 90 mi</strong>. Prejuízo de pelo menos US$ 100 mi.</p></div>
     </div>
     <div class="counter rv d4">
       <h3>hic et nunc</h3>
       <ul>
-        <li>A plataforma foi encerrada <strong>por uma pessoa</strong>, sem aviso</li>
-        <li>Mas as obras e os tokens estavam <strong>registrados na Tezos</strong> e continuaram lá</li>
-        <li>Com o código aberto, a comunidade reconstruiu a plataforma: nasceu a <a class="srclink" href="https://teia.art" target="_blank" rel="noopener"><strong>teia.art</strong></a></li>
+        <li data-i18n="t177">A plataforma foi encerrada <strong>por uma pessoa</strong>, sem aviso</li>
+        <li data-i18n="t178">Mas as obras e os tokens estavam <strong>registrados na Tezos</strong> e continuaram lá</li>
+        <li data-i18n="t179">Com o código aberto, a comunidade reconstruiu a plataforma: nasceu a <a class="srclink" href="https://teia.art" target="_blank" rel="noopener"><strong>teia.art</strong></a></li>
       </ul>
     </div>
     </div>
@@ -891,20 +911,20 @@
   <a class="credit3d" href="https://sketchfab.com/Tycho_Magnetic_Anomaly" target="_blank" rel="noopener">3D: Conga Cubes · Tycho Magnetic Anomaly ↗</a>
   <div class="inner">
     <svg class="divnum fade" viewBox="0 0 400 200" aria-hidden="true"><text x="0" y="170" text-rendering="geometricPrecision">04</text></svg>
-    <h2 class="divtitle rv d1">O que é uma<br><span class="g">comunidade?</span></h2>
-    <div class="src rv d2"><a class="srclink" href="https://www.comunidadesvirtuais.pro.br/hipertexto/home/recuero.texto43.pdf" target="_blank" rel="noopener">Recuero · Comunidades virtuais: uma abordagem teórica (2001) ↗</a></div>
+    <h2 class="divtitle rv d1" data-i18n="t180">O que é uma<br><span class="g">comunidade?</span></h2>
+    <div class="src rv d2"><a class="srclink" href="https://www.comunidadesvirtuais.pro.br/hipertexto/home/recuero.texto43.pdf" target="_blank" rel="noopener" data-i18n="t181">Recuero · Comunidades virtuais: uma abordagem teórica (2001) ↗</a></div>
   </div>
 </section>
 
 <!-- 29 · TÖNNIES -->
 <section class="slide" data-sec="04 · Comunidade">
   <div class="inner">
-    <div class="label rv">Tönnies → Weber e Durkheim</div>
+    <div class="label rv" data-i18n="t182">Tönnies → Weber e Durkheim</div>
     <div class="cols c2">
-      <div class="card g rv d1"><div class="k">Gemeinschaft</div><h3>Comunidade</h3><ul><li>Afeto, laço, costume</li><li>Aldeia, família</li><li>"O ideal"</li></ul></div>
-      <div class="card rv d2"><div class="k">Gesellschaft</div><h3>Sociedade</h3><ul><li>Cálculo, contrato, interesse</li><li>Metrópole, Estado, mercado</li><li>"A corrupção do ideal"</li></ul></div>
+      <div class="card g rv d1"><div class="k">Gemeinschaft</div><h3 data-i18n="t020">Comunidade</h3><ul><li data-i18n="t183">Afeto, laço, costume</li><li data-i18n="t184">Aldeia, família</li><li data-i18n="t185">"O ideal"</li></ul></div>
+      <div class="card rv d2"><div class="k">Gesellschaft</div><h3 data-i18n="t186">Sociedade</h3><ul><li data-i18n="t187">Cálculo, contrato, interesse</li><li data-i18n="t188">Metrópole, Estado, mercado</li><li data-i18n="t189">"A corrupção do ideal"</li></ul></div>
     </div>
-    <p class="lede rv d3" style="margin-top:2rem;max-width:60ch">O marketing cripto fala em <strong style="color:var(--green)">comunidade</strong> (afeto), mas a relação costuma ser de <strong style="color:var(--orange)">interesse financeiro</strong>.</p>
+    <p class="lede rv d3" style="margin-top:2rem;max-width:60ch" data-i18n="t190">O marketing cripto fala em <strong style="color:var(--green)">comunidade</strong> (afeto), mas a relação costuma ser de <strong style="color:var(--orange)">interesse financeiro</strong>.</p>
   </div>
 </section>
 
@@ -912,11 +932,11 @@
 <section class="slide" data-sec="04 · Comunidade">
   <div class="bg-soft"></div>
   <div class="inner">
-    <div class="label rv">Três ferramentas para olhar a cripto</div>
+    <div class="label rv" data-i18n="t191">Três ferramentas para olhar a cripto</div>
     <div class="cols c3">
-      <div class="card rv d1"><h3>Suporte ≠ comunidade</h3><p>Um servidor com mil canais sem relação entre si não é comunidade.</p><p style="margin-top:.8rem;color:var(--white)"><strong>Discord, blockchain, lista de holders são?</strong></p></div>
-      <div class="card g rv d2"><h3>Interação mútua × reativa</h3><p>Comunidade é troca negociada e imprevisível, não estímulo e resposta.</p><p style="margin-top:.8rem;color:var(--white)"><strong>Mintar, curtir, dar "gm" é o quê?</strong></p></div>
-      <div class="card p rv d3"><h3>Permanência</h3><p>Sem continuidade, os laços não se aprofundam. E o pertencimento é <strong>eletivo</strong>.</p><p style="margin-top:.8rem;color:var(--white)"><strong>Quando o preço cai, quem fica?</strong></p></div>
+      <div class="card rv d1"><h3 data-i18n="t192">Suporte ≠ comunidade</h3><p data-i18n="t193">Um servidor com mil canais sem relação entre si não é comunidade.</p><p style="margin-top:.8rem;color:var(--white)"><strong data-i18n="t194">Discord, blockchain, lista de holders são?</strong></p></div>
+      <div class="card g rv d2"><h3 data-i18n="t195">Interação mútua × reativa</h3><p data-i18n="t196">Comunidade é troca negociada e imprevisível, não estímulo e resposta.</p><p style="margin-top:.8rem;color:var(--white)"><strong data-i18n="t197">Mintar, curtir, dar "gm" é o quê?</strong></p></div>
+      <div class="card p rv d3"><h3 data-i18n="t198">Permanência</h3><p data-i18n="t199">Sem continuidade, os laços não se aprofundam. E o pertencimento é <strong>eletivo</strong>.</p><p style="margin-top:.8rem;color:var(--white)"><strong data-i18n="t200">Quando o preço cai, quem fica?</strong></p></div>
     </div>
   </div>
 </section>
@@ -925,13 +945,13 @@
 <section class="slide" data-sec="04 · Comunidade">
   <div class="inner split">
     <div>
-      <div class="label rv"><a class="srclink" href="https://attena.ufpe.br/handle/123456789/65915" target="_blank" rel="noopener">Pesquisa de mestrado ↗</a></div>
-      <div class="stats rv d1" style="margin-top:0"><div class="stat"><div class="n">1 / 14</div><div class="l">seguiu de verdade ativo em cripto: Artur Couto (in memoriam)</div></div></div>
+      <div class="label rv"><a class="srclink" href="https://attena.ufpe.br/handle/123456789/65915" target="_blank" rel="noopener" data-i18n="t201">Pesquisa de mestrado ↗</a></div>
+      <div class="stats rv d1" style="margin-top:0"><div class="stat"><div class="n">1 / 14</div><div class="l" data-i18n="t202">seguiu de verdade ativo em cripto: Artur Couto (in memoriam)</div></div></div>
       <div class="waffle rv d2" id="waffle14" style="grid-template-columns:repeat(7,1fr);max-width:360px;margin-top:1.75rem;gap:8px"></div>
       <ul class="bullets rv d3" style="margin-top:1.75rem">
-        <li>Na época, alguns seguiram por um tempo. <strong>Hoje, ninguém além de mim</strong></li>
-        <li>Ficar exige <strong>tempo, inglês e uma rede</strong></li>
-        <li><strong>A permanência é coletiva</strong></li>
+        <li data-i18n="t203">Na época, alguns seguiram por um tempo. <strong>Hoje, ninguém além de mim</strong></li>
+        <li data-i18n="t204">Ficar exige <strong>tempo, inglês e uma rede</strong></li>
+        <li><strong data-i18n="t205">A permanência é coletiva</strong></li>
       </ul>
     </div>
     <div class="imgframe rv d2" style="aspect-ratio:4/3"><img src="/assets/img/aulas/cfa-turma-2024.webp" alt="Turma da formação Computadores Fazem Arte, 2024" loading="lazy" style="object-position:center 35%"></div>
@@ -942,16 +962,16 @@
 <section class="slide" data-sec="04 · Comunidade">
   <div class="bg-soft"></div>
   <div class="inner">
-    <div class="label rv"><a class="srclink" href="http://www.rheingold.com/vc/book/" target="_blank" rel="noopener">Rheingold · o que mantém uma comunidade ↗</a></div>
+    <div class="label rv"><a class="srclink" href="http://www.rheingold.com/vc/book/" target="_blank" rel="noopener" data-i18n="t206">Rheingold · o que mantém uma comunidade ↗</a></div>
     <div class="cols c3">
-      <div class="card rv d1"><h3>Capital de rede</h3><p>Contatos em outros lugares.</p></div>
-      <div class="card g rv d2"><h3>Capital de conhecimento</h3><p>Perguntar e a comunidade responder.</p></div>
-      <div class="card p rv d3"><h3>Comunhão</h3><p>Apoio em momentos difíceis.</p></div>
+      <div class="card rv d1"><h3 data-i18n="t207">Capital de rede</h3><p data-i18n="t208">Contatos em outros lugares.</p></div>
+      <div class="card g rv d2"><h3 data-i18n="t209">Capital de conhecimento</h3><p data-i18n="t210">Perguntar e a comunidade responder.</p></div>
+      <div class="card p rv d3"><h3 data-i18n="t211">Comunhão</h3><p data-i18n="t212">Apoio em momentos difíceis.</p></div>
     </div>
     <div class="gift rv d4">
       <div>
-        <div class="label">Economia da dádiva</div>
-        <p class="statement" style="font-size:clamp(1.3rem,2.6vw,2.3rem);max-width:30ch">No <em>hic et nunc</em>, artistas mandavam XTZ pra iniciantes mintarem a primeira obra.<br>Eu entrei assim: <span class="o">3 XTZ do foradecompasso</span>.</p>
+        <div class="label" data-i18n="t213">Economia da dádiva</div>
+        <p class="statement" style="font-size:clamp(1.3rem,2.6vw,2.3rem);max-width:30ch" data-i18n="t214">No <em>hic et nunc</em>, artistas mandavam XTZ pra iniciantes mintarem a primeira obra.<br>Eu entrei assim: <span class="o">3 XTZ do foradecompasso</span>.</p>
       </div>
       <figure class="gift-art">
         <model-viewer src="/assets/img/aulas/sunchain.web.glb" alt="SUNCHAIN, obra 3D de FORADECOMPASSO"
@@ -968,25 +988,25 @@
   <div class="bg-hero"></div>
   <div class="inner">
     <svg class="divnum fade" viewBox="0 0 400 200" aria-hidden="true"><text x="0" y="170" text-rendering="geometricPrecision">05</text></svg>
-    <div class="label rv d1" style="margin-top:1.5rem">Atividade</div>
-    <p class="q-big rv d2">Quem tem o <span class="hl">controle</span>?</p>
+    <div class="label rv d1" style="margin-top:1.5rem" data-i18n="t215">Atividade</div>
+    <p class="q-big rv d2" data-i18n="t216">Quem tem o <span class="hl">controle</span>?</p>
   </div>
 </section>
 
 <!-- 34 · CENÁRIOS -->
 <section class="slide" data-sec="05 · Atividade" data-title="Diferentes cenários">
   <div class="inner">
-    <div class="label rv">Diferentes cenários</div>
+    <div class="label rv" data-i18n="t217">Diferentes cenários</div>
     <div class="cols c2" style="gap:.9rem">
-      <div class="card rv d1"><div class="k">Cenário A</div><h3>Cliente de banco</h3><p>Comprou cripto <strong>pelo app do banco</strong> e não sabe o que é chave privada, nem seed-phrase e autocustódia.</p></div>
-      <div class="card g rv d2"><div class="k">Cenário B</div><h3>Criptoartista</h3><p>Cria artes e minta em <strong>marketplaces de NFT</strong>, usa <strong>exchange</strong> pra sacar o dinheiro.</p></div>
-      <div class="card p rv d3"><div class="k">Cenário C</div><h3>Entusiasta de Bitcoin</h3><p>Roda <strong>um nó de Bitcoin</strong> no próprio computador para conferir as transações sem depender de ninguém.</p></div>
-      <div class="card rv d4"><div class="k">Cenário D</div><h3>Figura pública com muito dinheiro</h3><p>Tem milhões de seguidores e acesso a investidores e <strong>vai lançar um token novo</strong>.</p></div>
+      <div class="card rv d1"><div class="k" data-i18n="t218">Cenário A</div><h3 data-i18n="t222">Cliente de banco</h3><p data-i18n="t223">Comprou cripto <strong>pelo app do banco</strong> e não sabe o que é chave privada, nem seed-phrase e autocustódia.</p></div>
+      <div class="card g rv d2"><div class="k" data-i18n="t219">Cenário B</div><h3 data-i18n="t224">Criptoartista</h3><p data-i18n="t225">Cria artes e minta em <strong>marketplaces de NFT</strong>, usa <strong>exchange</strong> pra sacar o dinheiro.</p></div>
+      <div class="card p rv d3"><div class="k" data-i18n="t220">Cenário C</div><h3 data-i18n="t226">Entusiasta de Bitcoin</h3><p data-i18n="t227">Roda <strong>um nó de Bitcoin</strong> no próprio computador para conferir as transações sem depender de ninguém.</p></div>
+      <div class="card rv d4"><div class="k" data-i18n="t221">Cenário D</div><h3 data-i18n="t228">Figura pública com muito dinheiro</h3><p data-i18n="t229">Tem milhões de seguidores e acesso a investidores e <strong>vai lançar um token novo</strong>.</p></div>
     </div>
     <div class="guide rv d4">
-      <span><b>1</b>Por onde o dinheiro passa?</span>
-      <span><b>2</b>Quem pode interferir nesse dinheiro?</span>
-      <span><b>3</b>O controle está na blockchain ou fora dela?</span>
+      <span data-i18n="t230"><b>1</b>Por onde o dinheiro passa?</span>
+      <span data-i18n="t231"><b>2</b>Quem pode interferir nesse dinheiro?</span>
+      <span data-i18n="t232"><b>3</b>O controle está na blockchain ou fora dela?</span>
     </div>
   </div>
 </section>
@@ -996,26 +1016,26 @@
   <div class="bg-soft"></div>
   <div class="inner split">
     <div>
-      <div class="label rv">O que os cenários mostram</div>
+      <div class="label rv" data-i18n="t233">O que os cenários mostram</div>
       <ul class="bullets rv d1">
-        <li><strong>A e B:</strong> o controle está <strong>fora da blockchain</strong>: banco, exchange, redes sociais</li>
-        <li><strong>C:</strong> quase sem terceiros. Mas… <strong>quem consegue ser essa pessoa?</strong></li>
-        <li><strong>D:</strong> quem tem dinheiro e audiência <strong>move o mercado</strong>, e o protocolo não impede</li>
+        <li data-i18n="t234"><strong>A e B:</strong> o controle está <strong>fora da blockchain</strong>: banco, exchange, redes sociais</li>
+        <li data-i18n="t235"><strong>C:</strong> quase sem terceiros. Mas… <strong>quem consegue ser essa pessoa?</strong></li>
+        <li data-i18n="t236"><strong>D:</strong> quem tem dinheiro e audiência <strong>move o mercado</strong>, e o protocolo não impede</li>
       </ul>
     </div>
     <svg class="diag rv d2" viewBox="0 0 420 320" aria-label="A centralização se acumula nas bordas">
       <rect x="150" y="110" width="120" height="100" fill="#93FF78" opacity=".9"/>
       <text x="210" y="155" text-anchor="middle" font-size="14" style="fill:#0a0a0a;font-weight:700">blockchain</text>
-      <text x="210" y="175" text-anchor="middle" font-size="11" style="fill:#0a0a0a">descentralizada</text>
+      <text x="210" y="175" text-anchor="middle" font-size="11" style="fill:#0a0a0a" data-i18n="dec">descentralizada</text>
       <g fill="#ee6f22">
         <rect x="10" y="30" width="110" height="46"/><rect x="300" y="30" width="110" height="46"/>
         <rect x="10" y="244" width="110" height="46"/><rect x="300" y="244" width="110" height="46"/>
         <rect x="10" y="137" width="110" height="46"/><rect x="300" y="137" width="110" height="46"/>
       </g>
       <g font-size="11" text-anchor="middle" style="fill:#0a0a0a;font-weight:700">
-        <text x="65" y="57" style="fill:#0a0a0a">banco</text><text x="355" y="57" style="fill:#0a0a0a">exchange</text>
-        <text x="65" y="164" style="fill:#0a0a0a">loja de app</text><text x="355" y="164" style="fill:#0a0a0a">rede social</text>
-        <text x="65" y="271" style="fill:#0a0a0a">custódia</text><text x="355" y="271" style="fill:#0a0a0a">stablecoin</text>
+        <text x="65" y="57" style="fill:#0a0a0a" data-i18n="t237">banco</text><text x="355" y="57" style="fill:#0a0a0a">exchange</text>
+        <text x="65" y="164" style="fill:#0a0a0a" data-i18n="t238">loja de app</text><text x="355" y="164" style="fill:#0a0a0a" data-i18n="t239">rede social</text>
+        <text x="65" y="271" style="fill:#0a0a0a" data-i18n="t240">custódia</text><text x="355" y="271" style="fill:#0a0a0a">stablecoin</text>
       </g>
       <g stroke="#734578" stroke-width="1.5"><line x1="120" y1="53" x2="150" y2="120"/><line x1="300" y1="53" x2="270" y2="120"/><line x1="120" y1="160" x2="150" y2="160"/><line x1="300" y1="160" x2="270" y2="160"/><line x1="120" y1="267" x2="150" y2="200"/><line x1="300" y1="267" x2="270" y2="200"/></g>
     </svg>
@@ -1026,12 +1046,12 @@
 <section class="slide" data-sec="Fechamento" data-title="Sugestões de leitura">
   <div class="bg-soft"></div>
   <div class="inner">
-    <div class="label rv">Para continuar</div>
-    <h2 class="title rv d1" style="margin-bottom:1.5rem">Sugestões de<br><span class="g">leitura</span><span class="accent">.</span></h2>
+    <div class="label rv" data-i18n="t241">Para continuar</div>
+    <h2 class="title rv d1" style="margin-bottom:1.5rem" data-i18n="t242">Sugestões de<br><span class="g">leitura</span><span class="accent">.</span></h2>
     <div class="shelf">
-      <div class="book-item rv d1"><div class="book"><img src="/assets/img/aulas/livros/parana-bitcoin.webp" alt="Capa do livro Bitcoin: a utopia tecnocrática do dinheiro apolítico" loading="lazy"></div><div class="book-meta"><h3><a class="srclink" href="https://autonomialiteraria.com.br/loja/bitcoin-a-utopia-tecnocratica-do-dinheiro-apolitico/" target="_blank" rel="noopener">Bitcoin: a utopia tecnocrática do dinheiro apolítico</a></h3><p>Edemilson Paraná</p></div></div>
-      <div class="book-item rv d2"><div class="book"><img src="/assets/img/aulas/livros/antunes-braga-infoproletarios.webp" alt="Capa do livro Infoproletários: degradação real do trabalho virtual" loading="lazy"></div><div class="book-meta"><h3><a class="srclink" href="https://blogdaboitempo.com.br/wp-content/uploads/2022/05/infoproletarios_antunes.pdf" target="_blank" rel="noopener">Infoproletários: degradação real do trabalho virtual</a></h3><p>Ricardo Antunes e Ruy Braga (org.)</p></div></div>
-      <div class="book-item rv d3"><div class="book"><img src="/assets/img/aulas/livros/zuboff-capitalismo-de-vigilancia.webp" alt="Capa do livro A era do capitalismo de vigilância" loading="lazy"></div><div class="book-meta"><h3><a class="srclink" href="https://intrinseca.com.br/livro/a-era-do-capitalismo-de-vigilancia/" target="_blank" rel="noopener">A era do capitalismo de vigilância</a></h3><p>Shoshana Zuboff</p></div></div>
+      <div class="book-item rv d1"><div class="book"><img src="/assets/img/aulas/livros/parana-bitcoin.webp" alt="Capa do livro Bitcoin: a utopia tecnocrática do dinheiro apolítico" loading="lazy"></div><div class="book-meta"><h3><a class="srclink" href="https://autonomialiteraria.com.br/loja/bitcoin-a-utopia-tecnocratica-do-dinheiro-apolitico/" target="_blank" rel="noopener" data-i18n="t243">Bitcoin: a utopia tecnocrática do dinheiro apolítico</a></h3><p data-i18n="t244">Edemilson Paraná</p></div></div>
+      <div class="book-item rv d2"><div class="book"><img src="/assets/img/aulas/livros/antunes-braga-infoproletarios.webp" alt="Capa do livro Infoproletários: degradação real do trabalho virtual" loading="lazy"></div><div class="book-meta"><h3><a class="srclink" href="https://blogdaboitempo.com.br/wp-content/uploads/2022/05/infoproletarios_antunes.pdf" target="_blank" rel="noopener" data-i18n="t245">Infoproletários: degradação real do trabalho virtual</a></h3><p data-i18n="t246">Ricardo Antunes e Ruy Braga (org.)</p></div></div>
+      <div class="book-item rv d3"><div class="book"><img src="/assets/img/aulas/livros/zuboff-capitalismo-de-vigilancia.webp" alt="Capa do livro A era do capitalismo de vigilância" loading="lazy"></div><div class="book-meta"><h3><a class="srclink" href="https://intrinseca.com.br/livro/a-era-do-capitalismo-de-vigilancia/" target="_blank" rel="noopener" data-i18n="t247">A era do capitalismo de vigilância</a></h3><p>Shoshana Zuboff</p></div></div>
     </div>
   </div>
 </section>
@@ -1047,7 +1067,7 @@
       <span class="t">Computadores<br>Fazem Arte</span>
     </a>
     <div>
-      <h2 class="banner rv d1" style="font-size:clamp(2rem,5.6vw,5.2rem)">OBRIGADA<span class="accent">.</span></h2>
+      <h2 class="banner rv d1" style="font-size:clamp(2rem,5.6vw,5.2rem)" data-i18n="t248">OBRIGADA<span class="accent">.</span></h2>
       <div class="links rv d2">
         <a class="btn" href="/" target="_blank" rel="noopener">numadessas.com.br ↗</a>
         <a class="btn ghost" href="https://www.web3edubrasil.org/" target="_blank" rel="noopener">web3edubrasil.org ↗</a>
@@ -1059,43 +1079,386 @@
 <!-- 39 · REFERÊNCIAS -->
 <section class="slide" data-sec="Referências">
   <div class="inner">
-    <div class="label">Referências</div>
+    <div class="label" data-i18n="t249">Referências</div>
     <div class="refs">
-      <p>ANDERSON, P. D. Of Cypherpunks and Sousveillance. <em>Surveillance &amp; Society</em>, 20(1), 2022. Disponível em: <a class="srclink" href="https://www.researchgate.net/publication/359555739_Of_Cypherpunks_and_Sousveillance" target="_blank" rel="noopener">researchgate.net</a></p>
-      <p>BARLOW, J. P. <em>A Declaration of the Independence of Cyberspace</em>. Davos, 1996. Disponível em: <a class="srclink" href="https://www.cypherpunkbooks.com/book/a-declaration-of-the-independence-of-cyberspace" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
-      <p>CHAUM, D. Blind signatures for untraceable payments. <em>Advances in Cryptology</em>, 1982. Disponível em: <a class="srclink" href="https://www2.seas.gwu.edu/~poorvi/Classes/CS381_2007/ChaumBlindSignatures.pdf" target="_blank" rel="noopener">PDF</a></p>
-      <p>HUGHES, E. <em>A Cypherpunk's Manifesto</em>. 1993. Disponível em: <a class="srclink" href="https://www.cypherpunkbooks.com/book/a-cypherpunks-manifesto" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
+      <p>ANDERSON, P. D. Of Cypherpunks and Sousveillance. <em>Surveillance &amp; Society</em>, 20(1), 2022. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.researchgate.net/publication/359555739_Of_Cypherpunks_and_Sousveillance" target="_blank" rel="noopener">researchgate.net</a></p>
+      <p>BARLOW, J. P. <em>A Declaration of the Independence of Cyberspace</em>. Davos, 1996. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.cypherpunkbooks.com/book/a-declaration-of-the-independence-of-cyberspace" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
+      <p>CHAUM, D. Blind signatures for untraceable payments. <em>Advances in Cryptology</em>, 1982. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www2.seas.gwu.edu/~poorvi/Classes/CS381_2007/ChaumBlindSignatures.pdf" target="_blank" rel="noopener">PDF</a></p>
+      <p>HUGHES, E. <em>A Cypherpunk's Manifesto</em>. 1993. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.cypherpunkbooks.com/book/a-cypherpunks-manifesto" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
       <p>DANOWSKI, D.; VIVEIROS DE CASTRO, E. <em>Há mundo por vir? Ensaio sobre os medos e os fins</em>. Desterro [Florianópolis]: Cultura e Barbárie; Instituto Socioambiental, 2014.</p>
-      <p>FISHER, M. <em>Realismo capitalista: é mais fácil imaginar o fim do mundo que o fim do capitalismo?</em> Autonomia Literária, 2020. Disponível em: <a class="srclink" href="https://autonomialiteraria.com.br/loja/realismo-capitalista/" target="_blank" rel="noopener">autonomialiteraria.com.br</a></p>
+      <p>FISHER, M. <em>Realismo capitalista: é mais fácil imaginar o fim do mundo que o fim do capitalismo?</em> Autonomia Literária, 2020. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://autonomialiteraria.com.br/loja/realismo-capitalista/" target="_blank" rel="noopener">autonomialiteraria.com.br</a></p>
       <p>GOMES, P. T. O carro na frente dos bois e o GPS na frente do carro: perspectivas da democracia em tempos de redes sociais. In: BRAGA, D. B. (Org.). <em>Tecnologias digitais da informação e comunicação e participação social</em>. Cortez, 2015.</p>
-      <p>KRANZBERG, M. The Information Age: Evolution or Revolution? In: FORESTER, T. (Ed.). <em>Computers in the Human Context</em>. MIT Press, 1989. Publicado originalmente em: GUILE, B. R. (Ed.). <em>Information Technologies and Social Transformation</em>. National Academy Press, 1985. Disponível em: <a class="srclink" href="https://nap.nationalacademies.org/read/166/chapter/5" target="_blank" rel="noopener">nap.nationalacademies.org</a></p>
-      <p>MAY, T. C. <em>The Crypto Anarchist Manifesto</em>. 1988. Disponível em: <a class="srclink" href="https://www.cypherpunkbooks.com/book/the-crypto-anarchist-manifesto" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
-      <p>PARADIGMA; DATAFOLHA. <em>2ª Pesquisa Nacional das Criptomoedas</em>. 2026. Disponível em: <a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener">paradigma.education</a></p>
-      <p>AFP. Argentina retoma investigação contra Milei por suposto golpe com criptomoedas. <em>O Globo</em>, 17 mar. 2026. Disponível em: <a class="srclink" href="https://oglobo.globo.com/mundo/noticia/2026/03/17/argentina-retoma-investigacao-contra-milei-por-suposto-golpe-com-criptomoedas.ghtml" target="_blank" rel="noopener">oglobo.globo.com</a></p>
-      <p>BINANCE SQUARE. BonkDAO says malicious governance vote drained about $20 million in BONK from treasury. 2026. Disponível em: <a class="srclink" href="https://www.binance.com/pt-BR/square/post/07-06-2026-bonkdao-says-malicious-governance-vote-drained-about-20-million-in-bonk-from-treasury-341929967780210" target="_blank" rel="noopener">binance.com</a></p>
-      <p>BOMDIGMA. O golpe democrático de US$ 20 milhões. 2026. Disponível em: <a class="srclink" href="https://www.bomdigma.com.br/p/o-golpe-democratico-de-us20-milhoes" target="_blank" rel="noopener">bomdigma.com.br</a></p>
-      <p>SMINK, V. Javier Milei e o "criptogate". <em>BBC News Brasil</em>, 17 fev. 2025. Disponível em: <a class="srclink" href="https://www.bbc.com/portuguese/articles/ckg0gle8ydeo" target="_blank" rel="noopener">bbc.com</a></p>
-      <p>BOMFIM, R. Nubank encerra a compra e venda de nucoin e surpreende usuários. <em>Valor Econômico</em>, 10 set. 2024. Disponível em: <a class="srclink" href="https://valor.globo.com/financas/criptomoedas/noticia/2024/09/10/nubank-encerra-a-compra-e-venda-de-nucoin-e-surpreende-usurios.ghtml" target="_blank" rel="noopener">valor.globo.com</a></p>
-      <p>UOL. Nubank encerra negociação de sua criptomoeda: o que muda para clientes. 11 set. 2024. Disponível em: <a class="srclink" href="https://economia.uol.com.br/noticias/redacao/2024/09/11/nubank-encerra-negociacao-de-sua-criptomoeda-o-que-muda-para-clientes.htm" target="_blank" rel="noopener">uol.com.br</a></p>
-      <p>RECLAME AQUI. Nubank: "Nucoin desapareceu". Reclamação de cliente. Disponível em: <a class="srclink" href="https://www.reclameaqui.com.br/nubank/nucoin-desapareceu_ekWDs5EHF82eMWwH/" target="_blank" rel="noopener">reclameaqui.com.br</a></p>
-      <p>PARANÁ, E. <em>Bitcoin: a utopia tecnocrática do dinheiro apolítico</em>. Autonomia Literária, 2020. Disponível em: <a class="srclink" href="https://autonomialiteraria.com.br/loja/bitcoin-a-utopia-tecnocratica-do-dinheiro-apolitico/" target="_blank" rel="noopener">autonomialiteraria.com.br</a></p>
-      <p>RECUERO, R. Comunidades virtuais: uma abordagem teórica. V Seminário Internacional de Comunicação, PUCRS, 2001. Disponível em: <a class="srclink" href="https://www.comunidadesvirtuais.pro.br/hipertexto/home/recuero.texto43.pdf" target="_blank" rel="noopener">comunidadesvirtuais.pro.br</a></p>
-      <p>RHEINGOLD, H. <em>The Virtual Community</em>. 1993. Disponível em: <a class="srclink" href="http://www.rheingold.com/vc/book/" target="_blank" rel="noopener">rheingold.com</a></p>
-      <p>SILVA, M. G. <em>Computadores Fazem Arte: Didática para Web3</em>. Dissertação, UFPE, 2025. Disponível em: <a class="srclink" href="https://attena.ufpe.br/handle/123456789/65915" target="_blank" rel="noopener">attena.ufpe.br</a></p>
-      <p>ZUBOFF, S. <em>A era do capitalismo de vigilância</em>. Intrínseca, 2021. Disponível em: <a class="srclink" href="https://intrinseca.com.br/livro/a-era-do-capitalismo-de-vigilancia/" target="_blank" rel="noopener">intrinseca.com.br</a></p>
-      <p>Manifestos em domínio público: <a class="srclink" href="https://www.cypherpunkbooks.com/" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
-      <p>Modelos 3D (Cube Cascade, Conga Cubes): Tycho Magnetic Anomaly, Sketchfab — <a class="srclink" href="https://sketchfab.com/Tycho_Magnetic_Anomaly" target="_blank" rel="noopener">sketchfab.com/Tycho_Magnetic_Anomaly</a></p>
-      <p>Modelo 3D (Money Effect): vicente betoret ferrero, Sketchfab — <a class="srclink" href="https://sketchfab.com/deathcow" target="_blank" rel="noopener">sketchfab.com/deathcow</a></p>
-      <p>Modelo 3D (Laptop): yakuphan, Sketchfab — <a class="srclink" href="https://sketchfab.com/yakuphan" target="_blank" rel="noopener">sketchfab.com/yakuphan</a></p>
-      <p>FORADECOMPASSO. <em>SUNCHAIN</em>. Obra 3D (NFT), hic et nunc, 2021 — <a class="srclink" href="https://objkt.com/tokens/hicetnunc/193076" target="_blank" rel="noopener">objkt.com/tokens/hicetnunc/193076</a></p>
+      <p>KRANZBERG, M. The Information Age: Evolution or Revolution? In: FORESTER, T. (Ed.). <em>Computers in the Human Context</em>. MIT Press, 1989. <span data-i18n="t251">Publicado originalmente em:</span> GUILE, B. R. (Ed.). <em>Information Technologies and Social Transformation</em>. National Academy Press, 1985. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://nap.nationalacademies.org/read/166/chapter/5" target="_blank" rel="noopener">nap.nationalacademies.org</a></p>
+      <p>MAY, T. C. <em>The Crypto Anarchist Manifesto</em>. 1988. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.cypherpunkbooks.com/book/the-crypto-anarchist-manifesto" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
+      <p>PARADIGMA; DATAFOLHA. <em>2ª Pesquisa Nacional das Criptomoedas</em>. 2026. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://paradigma.education/pesquisa" target="_blank" rel="noopener">paradigma.education</a></p>
+      <p>AFP. Argentina retoma investigação contra Milei por suposto golpe com criptomoedas. <em>O Globo</em>, 17 mar. 2026. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://oglobo.globo.com/mundo/noticia/2026/03/17/argentina-retoma-investigacao-contra-milei-por-suposto-golpe-com-criptomoedas.ghtml" target="_blank" rel="noopener">oglobo.globo.com</a></p>
+      <p>BINANCE SQUARE. BonkDAO says malicious governance vote drained about $20 million in BONK from treasury. 2026. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.binance.com/pt-BR/square/post/07-06-2026-bonkdao-says-malicious-governance-vote-drained-about-20-million-in-bonk-from-treasury-341929967780210" target="_blank" rel="noopener">binance.com</a></p>
+      <p>BOMDIGMA. O golpe democrático de US$ 20 milhões. 2026. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.bomdigma.com.br/p/o-golpe-democratico-de-us20-milhoes" target="_blank" rel="noopener">bomdigma.com.br</a></p>
+      <p>SMINK, V. Javier Milei e o "criptogate". <em>BBC News Brasil</em>, 17 fev. 2025. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.bbc.com/portuguese/articles/ckg0gle8ydeo" target="_blank" rel="noopener">bbc.com</a></p>
+      <p>BOMFIM, R. Nubank encerra a compra e venda de nucoin e surpreende usuários. <em>Valor Econômico</em>, 10 set. 2024. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://valor.globo.com/financas/criptomoedas/noticia/2024/09/10/nubank-encerra-a-compra-e-venda-de-nucoin-e-surpreende-usurios.ghtml" target="_blank" rel="noopener">valor.globo.com</a></p>
+      <p>UOL. Nubank encerra negociação de sua criptomoeda: o que muda para clientes. 11 set. 2024. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://economia.uol.com.br/noticias/redacao/2024/09/11/nubank-encerra-negociacao-de-sua-criptomoeda-o-que-muda-para-clientes.htm" target="_blank" rel="noopener">uol.com.br</a></p>
+      <p>RECLAME AQUI. Nubank: "Nucoin desapareceu". <span data-i18n="t253">Reclamação de cliente.</span> <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.reclameaqui.com.br/nubank/nucoin-desapareceu_ekWDs5EHF82eMWwH/" target="_blank" rel="noopener">reclameaqui.com.br</a></p>
+      <p>PARANÁ, E. <em>Bitcoin: a utopia tecnocrática do dinheiro apolítico</em>. Autonomia Literária, 2020. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://autonomialiteraria.com.br/loja/bitcoin-a-utopia-tecnocratica-do-dinheiro-apolitico/" target="_blank" rel="noopener">autonomialiteraria.com.br</a></p>
+      <p>RECUERO, R. Comunidades virtuais: uma abordagem teórica. V Seminário Internacional de Comunicação, PUCRS, 2001. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://www.comunidadesvirtuais.pro.br/hipertexto/home/recuero.texto43.pdf" target="_blank" rel="noopener">comunidadesvirtuais.pro.br</a></p>
+      <p>RHEINGOLD, H. <em>The Virtual Community</em>. 1993. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="http://www.rheingold.com/vc/book/" target="_blank" rel="noopener">rheingold.com</a></p>
+      <p>SILVA, M. G. <em>Computadores Fazem Arte: Didática para Web3</em>. <span data-i18n="t252">Dissertação, UFPE, 2025.</span> <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://attena.ufpe.br/handle/123456789/65915" target="_blank" rel="noopener">attena.ufpe.br</a></p>
+      <p>ZUBOFF, S. <em>A era do capitalismo de vigilância</em>. Intrínseca, 2021. <span data-i18n="t250">Disponível em:</span> <a class="srclink" href="https://intrinseca.com.br/livro/a-era-do-capitalismo-de-vigilancia/" target="_blank" rel="noopener">intrinseca.com.br</a></p>
+      <p><span data-i18n="t254">Manifestos em domínio público:</span> <a class="srclink" href="https://www.cypherpunkbooks.com/" target="_blank" rel="noopener">cypherpunkbooks.com</a></p>
+      <p><span data-i18n="t255">Modelos 3D (Cube Cascade, Conga Cubes):</span> Tycho Magnetic Anomaly, Sketchfab — <a class="srclink" href="https://sketchfab.com/Tycho_Magnetic_Anomaly" target="_blank" rel="noopener">sketchfab.com/Tycho_Magnetic_Anomaly</a></p>
+      <p><span data-i18n="t256">Modelo 3D (Money Effect):</span> vicente betoret ferrero, Sketchfab — <a class="srclink" href="https://sketchfab.com/deathcow" target="_blank" rel="noopener">sketchfab.com/deathcow</a></p>
+      <p><span data-i18n="t257">Modelo 3D (Laptop):</span> yakuphan, Sketchfab — <a class="srclink" href="https://sketchfab.com/yakuphan" target="_blank" rel="noopener">sketchfab.com/yakuphan</a></p>
+      <p>FORADECOMPASSO. <em>SUNCHAIN</em>. <span data-i18n="t258">Obra 3D (NFT), hic et nunc, 2021</span> — <a class="srclink" href="https://objkt.com/tokens/hicetnunc/193076" target="_blank" rel="noopener">objkt.com/tokens/hicetnunc/193076</a></p>
     </div>
   </div>
 </section>
 
 </main>
 
+<!-- i18n: o português é o próprio HTML; aqui fica só o inglês (html = data-i18n, text = títulos, seções e atributos) -->
+<script type="application/json" id="i18n-en">
+{
+ "html": {
+  "t001": "Class · Computer Science",
+  "t002": "CRYPTO &amp;<br>SOCIETY<span class=\"accent\">.<\/span>",
+  "t003": "Critical thinking",
+  "t004": "Political economy",
+  "t005": "Virtual communities",
+  "t006": "Hi, I'm",
+  "t007": "Designer, crypto artist, researcher and educator",
+  "t008": "Master in Design (UFPE)",
+  "t009": "<strong>Head of Community<\/strong> at Instituto Web3EduBrasil",
+  "t010": "12+",
+  "t011": "years in design",
+  "t012": "4+",
+  "t013": "years in Web3",
+  "t014": "Member",
+  "t015": "A <strong>free learning<\/strong> community dedicated to Web3 education and adoption in Brazil.",
+  "t016": "Mentorships",
+  "t017": "Symbolic enrollment fee, 3 months long. Many areas: intro to Web3, programming, cybersecurity, law, careers, etc.",
+  "t018": "Events",
+  "t019": "Monthly open classes, Semana Verde, WEB3 PE, Web3Experts and appearances at external events.",
+  "t020": "Community",
+  "t021": "Networking and study groups on platforms such as Discord, WhatsApp, LinkedIn, YouTube, etc.",
+  "t022": "Hands up",
+  "t023": "Who here<br>has <span class=\"g\">crypto<\/span><span class=\"accent\">?<\/span>",
+  "t024": "Ever owned any?",
+  "t025": "How did you get it?",
+  "t026": "Do you hold your own keys?",
+  "t027": "In Brazil, people who have put money into crypto used…",
+  "t028": "Bank app",
+  "t029": "Own wallet",
+  "t030": "Brokerage",
+  "t031": "Fund or ETF",
+  "t032": "29M",
+  "t033": "Brazilians have invested in crypto",
+  "t034": "4.2×",
+  "t035": "more people with crypto at a bank than on an exchange",
+  "t036": "of the population has used self-custody",
+  "t037": "Time, hardware, knowledge, English: <strong>sovereignty is a privilege<\/strong>.",
+  "t038": "Source: 2nd National Cryptocurrency Survey (Brazil) — Paradigma / Datafolha, 2026 ↗",
+  "t039": "* Own wallet: 26% in the chart on p. 8 of the survey; on p. 13, the same survey gives 23.4% as the national average.",
+  "t040": "How much people who have put money into crypto earn",
+  "t041": "Income (× minimum wage)",
+  "t042": "Percentage",
+  "t043": "Up to 1",
+  "t044": "1 to 2",
+  "t045": "2 to 3",
+  "t046": "3 to 5",
+  "t047": "Over 5",
+  "t048": "31.6",
+  "t049": "31.9",
+  "t050": "14.2",
+  "t051": "11.8",
+  "t052": "10.6",
+  "t053": "74.6",
+  "t054": "58.9",
+  "t055": "23.6",
+  "t056": "11.3",
+  "t057": "77.6%",
+  "t058": "34.2%",
+  "t059": "2.1×",
+  "t060": "0.03%",
+  "t061": "of them earn up to 3 times the minimum wage",
+  "t062": "2nd National Cryptocurrency Survey (Brazil), 2026 ↗",
+  "t063": "· % of the crypto population",
+  "t064": "If the technology is <em>decentralized<\/em> but its use is <span class=\"o\">centralized<\/span>…",
+  "t065": "what exactly was <span class=\"hl\">decentralized?<\/span>",
+  "t066": "Technology<br><span class=\"g\">is not neutral<\/span><span class=\"accent\" style=\"color:var(--orange)\">.<\/span>",
+  "t067": "No technological change, on its own, produces deep sociocultural transformations.",
+  "t068": "Kranzberg, 1989 (paraphrase) ↗",
+  "t069": "Computing is <em>incomplete<\/em>: it is impossible to describe through algorithms the complete solution to a <span class=\"o\">social problem<\/span>.",
+  "t070": "Technological<br><span class=\"g\">promises<\/span><span class=\"accent\">.<\/span>",
+  "t071": "Steam",
+  "t072": "Electricity",
+  "t073": "Crypto?",
+  "t074": "Technology always <em>updates itself<\/em>, but that does not mean <span class=\"o\">social inequality<\/span> gets any better.",
+  "t075": "Accelera<span class=\"g\">tionism<\/span><span class=\"accent\">.<\/span>",
+  "t076": "<strong>The idea:<\/strong> accelerate capitalism until it exhausts itself and gives way to another system (<strong>Nick Land<\/strong>)",
+  "t077": "The \"left-wing\" version: the <strong>Accelerationist Manifesto<\/strong> (Williams &amp; Srnicek, 2013), with full automation and basic income",
+  "t078": "“It is easier to imagine the end of the world than the end of capitalism” (Mark Fisher, <a class=\"srclink\" href=\"https://autonomialiteraria.com.br/loja/realismo-capitalista/\" target=\"_blank\" rel=\"noopener\"><em>Capitalist Realism<\/em> ↗<\/a>)",
+  "t079": "The critique",
+  "t080": "Faith in progress without addressing <strong>material conditions<\/strong>: energy, environment, geopolitics",
+  "t081": "Shorter working hours… \"in Bangladesh too? when?\"",
+  "t082": "Ignores <strong>traditional peoples<\/strong>",
+  "t083": "<span style=\"color:var(--green)\">Web 2.5:<\/span> In practice, Web3 still depends on Web 2.0 platforms, such as X.",
+  "t084": "Cypherpunks<span style=\"color:var(--orange)\">:<\/span><br><span class=\"g\">where the dream comes from<\/span>",
+  "t085": "Crypto was not born in 2008",
+  "t086": "<strong>Ralph Merkle<\/strong> introduces and patents the Merkle Tree",
+  "t087": "<strong>David Chaum<\/strong> describes the foundations of blockchain technology ↗",
+  "t088": "<strong>Timothy C. May<\/strong> publishes The Crypto Anarchist Manifesto ↗",
+  "t089": "<strong>Hughes<\/strong> sends the first email to the Cypherpunk mailing list (Sept 21)",
+  "t090": "The beginnings of proof of work (PoW) are published by <strong>Cynthia Dwork<\/strong> and <strong>Moni Naor<\/strong>",
+  "t091": "<strong>Julian Assange<\/strong> creates WikiLeaks, which publishes leaked documents from governments and companies",
+  "t092": "<strong>Satoshi Nakamoto<\/strong> releases the Bitcoin white paper ↗",
+  "t093": "The book <strong>Cypherpunks<\/strong> (Assange et al.)",
+  "t094": "Three manifestos",
+  "t095": "Privacy is being able to choose what to reveal about yourself",
+  "t096": "Advocates anonymous transactions, like cash",
+  "t097": "Proposes writing and distributing free software to protect privacy",
+  "t098": "Acknowledges that privacy depends on the cooperation of other people.",
+  "t099": "Anonymous communication and trade, with reputation in place of credit",
+  "t100": "Foresees a State unable to surveil or to collect taxes",
+  "t101": "Without taxes, how do you fund public services, such as this university?",
+  "t102": "A Declaration of the Independence of Cyberspace ↗",
+  "t103": "Governments would have no authority over cyberspace",
+  "t104": "Cyberspace would be made of ideas, not matter",
+  "t105": "In 2024, X was blocked in Brazil for not cooperating with the courts. The State still has authority over platforms.",
+  "t106": "Protect the <em>privacy of ordinary people<\/em> and demand <span class=\"o\">transparency from those in power<\/span>.",
+  "t107": "Privacy × secrecy = <strong>power relation<\/strong>",
+  "t108": "Meta and Google are <strong>\"black holes\"<\/strong>: they collect everything and leak nothing",
+  "t109": "Response: protect your data + <strong>watch from the bottom up<\/strong> (sousveillance)",
+  "t110": "your data",
+  "t111": "metadata",
+  "t112": "searches",
+  "t113": "messages",
+  "t114": "location",
+  "t115": "transactions",
+  "t116": "everything in · nothing out",
+  "t117": "Political<br><span class=\"g\">economy<\/span><span style=\"color:var(--orange)\">.<\/span>",
+  "t118": "There is no economy without politics. <strong>Every economic protocol is also an arrangement of power.<\/strong>",
+  "t119": "The four questions",
+  "t120": "Who produces the value?",
+  "t121": "Who makes the decisions?",
+  "t122": "Who keeps the profit?",
+  "t123": "Who takes the risk?",
+  "t124": "BitInfoCharts (Apr. 2025) ↗",
+  "t125": "Less than 2%",
+  "t126": "of addresses hold more<br>than 1 BTC",
+  "t127": "Wallets with over 100 BTC are <strong>0.03%<\/strong> of the total",
+  "t128": "Accumulation is at the <strong>origin<\/strong> of the network",
+  "t129": "Anyone joining today always arrives <strong>\"late\"<\/strong>",
+  "t130": "Address ≠ person",
+  "t131": "Paraná · Bitcoin: a utopia tecnocrática do dinheiro apolítico [the technocratic utopia of apolitical money] (2020) ↗",
+  "t132": "Is this<br><span class=\"g\">money<\/span><span class=\"accent\">?<\/span>",
+  "t133": "Unit of account",
+  "t134": "Everyday prices are not set in BTC.",
+  "t135": "Medium of exchange",
+  "t136": "Too unstable for everyday use.",
+  "t137": "Store of value",
+  "t138": "Speculative use prevails over use as money.",
+  "t139": "<strong>Paradox:<\/strong> the more it looks like money, the less \"disruptive\" it is",
+  "t140": "The growth of <strong>stablecoins<\/strong> (dollar-backed) points to the need for backing in state currency",
+  "t141": "Trust shifts to<br><span class=\"g\">other intermediaries<\/span><span class=\"accent\">.<\/span>",
+  "t142": "Money is a <strong>social and political institution<\/strong>",
+  "t143": "With \"1 token = 1 vote\", whoever has more tokens has more <strong>decision power<\/strong>: at BonkDAO, those who bought votes took the money out of the DAO treasury",
+  "t144": "Institutional arrangement is a <strong>design choice<\/strong>",
+  "t145": "trust",
+  "t146": "stablecoin",
+  "t147": "mining",
+  "t148": "pools",
+  "t149": "app stores",
+  "t150": "software",
+  "t151": "maintainers",
+  "stc": "issuers",
+  "t152": "The gender gap",
+  "t153": "Aware · men",
+  "t154": "Aware · women",
+  "t155": "Invested · men",
+  "t156": "Invested · women",
+  "t157": "National Survey (Brazil), 2026 ↗",
+  "t158": "· % of each group",
+  "t159": "more likely for a man to have invested",
+  "t160": "of the crypto population are women",
+  "t161": "of Bitcoin's audience is male (Coin.Dance)",
+  "t162": "The promise",
+  "t163": "Get rich<br><span class=\"g\">quick<\/span><span class=\"accent\">?<\/span>",
+  "t164": "<strong>Neoliberalism:<\/strong> less State, more power to private enterprise",
+  "t165": "Preaches <strong>individualism<\/strong> and <strong>money worship<\/strong>: success (and loss) is yours alone",
+  "t166": "Bitcoin, \"rebellious child of neoliberalism and the internet\" (Paraná)",
+  "t167": "Technology is distributed. Power is not.",
+  "t168": "Decentralized <span class=\"g\">for whom<\/span><span class=\"accent\">?<\/span>",
+  "t169": "A program with <strong>16M users<\/strong>. An email announces that trading is <strong>suspended on the spot<\/strong> and the token becomes loyalty points. The bank decides, not the protocol.",
+  "t170": "Governance · 2026 ↗",
+  "t171": "~US$4.4M in bought votes, 7 wallets voting, <strong>~US$20M drained<\/strong>. All within the rules.",
+  "t172": "Distribution ↗",
+  "t173": "<strong>Less than 2% of addresses<\/strong> hold more than 1 BTC; wallets with over 100 BTC are <strong>0.03%<\/strong> of the total.",
+  "t174": "Political power · 2025 ↗",
+  "t175": "Milei and $LIBRA",
+  "t176": "A post by Argentina's president takes the token to <strong>US$4B<\/strong>; a few wallets cash out <strong>~US$90M<\/strong>. Losses of at least US$100M.",
+  "t177": "The platform was shut down <strong>by one person<\/strong>, without notice",
+  "t178": "But the artworks and tokens were <strong>recorded on Tezos<\/strong> and stayed there",
+  "t179": "With the open-source code, the community rebuilt the platform: <a class=\"srclink\" href=\"https://teia.art\" target=\"_blank\" rel=\"noopener\"><strong>teia.art<\/strong><\/a> was born",
+  "t180": "What is a<br><span class=\"g\">community?<\/span>",
+  "t181": "Recuero · Comunidades virtuais: uma abordagem teórica [Virtual communities: a theoretical approach] (2001) ↗",
+  "t182": "Tönnies → Weber and Durkheim",
+  "t183": "Affection, bonds, custom",
+  "t184": "Village, family",
+  "t185": "\"The ideal\"",
+  "t186": "Society",
+  "t187": "Calculation, contract, interest",
+  "t188": "Metropolis, State, market",
+  "t189": "\"The corruption of the ideal\"",
+  "t190": "Crypto marketing talks about <strong style=\"color:var(--green)\">community<\/strong> (affection), but the relationship is usually one of <strong style=\"color:var(--orange)\">financial interest<\/strong>.",
+  "t191": "Three tools for looking at crypto",
+  "t192": "Medium ≠ community",
+  "t193": "A server with a thousand unrelated channels is not a community.",
+  "t194": "Are Discord, a blockchain, a holders list?",
+  "t195": "Mutual × reactive interaction",
+  "t196": "Community is negotiated, unpredictable exchange, not stimulus and response.",
+  "t197": "Minting, liking, saying \"gm\": which one is it?",
+  "t198": "Permanence",
+  "t199": "Without continuity, bonds do not deepen. And belonging is <strong>elective<\/strong>.",
+  "t200": "When the price drops, who stays?",
+  "t201": "Master's research ↗",
+  "t202": "truly stayed active in crypto: Artur Couto (in memoriam)",
+  "t203": "Back then, some carried on for a while. <strong>Today, no one but me<\/strong>",
+  "t204": "Staying takes <strong>time, English and a network<\/strong>",
+  "t205": "Permanence is collective",
+  "t206": "Rheingold · what holds a community together ↗",
+  "t207": "Network capital",
+  "t208": "Contacts in other places.",
+  "t209": "Knowledge capital",
+  "t210": "You ask and the community answers.",
+  "t211": "Communion",
+  "t212": "Support in hard times.",
+  "t213": "Gift economy",
+  "t214": "On <em>hic et nunc<\/em>, artists sent XTZ to beginners so they could mint their first piece.<br>That is how I got in: <span class=\"o\">3 XTZ from foradecompasso<\/span>.",
+  "t215": "Activity",
+  "t216": "Who is in <span class=\"hl\">control<\/span>?",
+  "t217": "Different scenarios",
+  "t218": "Scenario A",
+  "t219": "Scenario B",
+  "t220": "Scenario C",
+  "t221": "Scenario D",
+  "t222": "Bank customer",
+  "t223": "Bought crypto <strong>through the bank app<\/strong> and does not know what a private key, a seed phrase or self-custody is.",
+  "t224": "Crypto artist",
+  "t225": "Creates art and mints it on <strong>NFT marketplaces<\/strong>, uses an <strong>exchange<\/strong> to cash out.",
+  "t226": "Bitcoin enthusiast",
+  "t227": "Runs <strong>a Bitcoin node<\/strong> on their own computer to verify transactions without relying on anyone.",
+  "t228": "Public figure with a lot of money",
+  "t229": "Has millions of followers and access to investors, and <strong>is about to launch a new token<\/strong>.",
+  "t230": "<b>1<\/b>Where does the money go through?",
+  "t231": "<b>2<\/b>Who can interfere with that money?",
+  "t232": "<b>3<\/b>Is control on the blockchain or outside it?",
+  "t233": "What the scenarios show",
+  "t234": "<strong>A and B:<\/strong> control is <strong>outside the blockchain<\/strong>: bank, exchange, social media",
+  "t235": "<strong>C:<\/strong> almost no third parties. But… <strong>who gets to be that person?<\/strong>",
+  "t236": "<strong>D:<\/strong> whoever has money and an audience <strong>moves the market<\/strong>, and the protocol does not stop it",
+  "t237": "bank",
+  "t238": "app store",
+  "t239": "social media",
+  "t240": "custody",
+  "dec": "decentralized",
+  "t241": "Keep going",
+  "t242": "Suggested<br><span class=\"g\">reading<\/span><span class=\"accent\">.<\/span>",
+  "t243": "Bitcoin: the technocratic utopia of apolitical money",
+  "t244": "Edemilson Paraná (in Portuguese)",
+  "t245": "Infoproletarians: the real degradation of virtual work",
+  "t246": "Ricardo Antunes and Ruy Braga (eds.) (in Portuguese)",
+  "t247": "The Age of Surveillance Capitalism",
+  "t248": "THANK YOU<span class=\"accent\">.<\/span>",
+  "t249": "References",
+  "t250": "Available at:",
+  "t251": "Originally published in:",
+  "t252": "Master's thesis, UFPE, 2025.",
+  "t253": "Customer complaint.",
+  "t254": "Public domain manifestos:",
+  "t255": "3D models (Cube Cascade, Conga Cubes):",
+  "t256": "3D model (Money Effect):",
+  "t257": "3D model (Laptop):",
+  "t258": "3D artwork (NFT), hic et nunc, 2021"
+ },
+ "text": {
+  "Cripto & Sociedade": "Crypto & Society",
+  "Capa": "Cover",
+  "Quem sou": "About me",
+  "Abertura": "Opening",
+  "Onde estão as criptos": "Where the crypto is",
+  "Renda de quem investe": "Income of those who invest",
+  "O que foi descentralizado?": "What was decentralized?",
+  "01 · Não é neutra": "01 · Not neutral",
+  "Aceleracionismo": "Accelerationism",
+  "Três manifestos": "Three manifestos",
+  "03 · Economia política": "03 · Political economy",
+  "03 · Quem lucra?": "03 · Who profits?",
+  "03 · Quem decide?": "03 · Who decides?",
+  "03 · Quem assume o risco?": "03 · Who takes the risk?",
+  "03 · Casos reais": "03 · Real cases",
+  "04 · Comunidade": "04 · Community",
+  "05 · Atividade": "05 · Activity",
+  "Diferentes cenários": "Different scenarios",
+  "Fechamento": "Closing",
+  "Sugestões de leitura": "Suggested reading",
+  "Obrigada": "Thank you",
+  "Referências": "References",
+  "Seções": "Sections",
+  "Seções da aula": "Class sections",
+  "Slide anterior": "Previous slide",
+  "Próximo slide": "Next slide",
+  "Tela cheia": "Full screen",
+  "Tela cheia (F)": "Full screen (F)",
+  "Mudar idioma": "Change language",
+  "Numa em 3D": "Numa in 3D",
+  "Diagrama de fluxo de informação: buraco negro": "Information flow diagram: black hole",
+  "Para onde a confiança se desloca": "Where trust shifts to",
+  "A centralização se acumula nas bordas": "Centralization piles up at the edges",
+  "Turma da formação Computadores Fazem Arte, 2024": "Class of the Computadores Fazem Arte course, 2024",
+  "SUNCHAIN, obra 3D de FORADECOMPASSO": "SUNCHAIN, 3D artwork by FORADECOMPASSO",
+  "Capa do livro Bitcoin: a utopia tecnocrática do dinheiro apolítico": "Cover of the book Bitcoin: a utopia tecnocrática do dinheiro apolítico",
+  "Capa do livro Infoproletários: degradação real do trabalho virtual": "Cover of the book Infoproletários: degradação real do trabalho virtual",
+  "Capa do livro A era do capitalismo de vigilância": "Cover of the book The Age of Surveillance Capitalism (Brazilian edition)",
+  "QR Code para a wiki Computadores Fazem Arte": "QR code for the Computadores Fazem Arte wiki",
+  "A tecnologia não é neutra": "Technology is not neutral",
+  "Economia política": "Political economy",
+  "Comunidade": "Community",
+  "Atividade": "Activity",
+  "Cripto & Sociedade — Numa": "Crypto & Society — Numa"
+ }
+}
+</script>
+
 <script>
 (function () {
+  // language: ?lang= > choice saved by the site (numa-lang) > Portuguese. Only PT and EN exist here, so ES/DE fall back to EN
+  var I18N = JSON.parse(document.getElementById('i18n-en').textContent);
+  var lang = 'pt';
+  function tx(pt) { return lang === 'en' && I18N.text[pt] || pt; }
+  var i18nEls = Array.prototype.map.call(document.querySelectorAll('[data-i18n]'), function (el) { return { el: el, pt: el.innerHTML }; });
+  var i18nAttrs = [];
+  ['aria-label', 'title', 'alt'].forEach(function (a) {
+    document.querySelectorAll('[' + a + ']').forEach(function (el) {
+      var pt = el.getAttribute(a); if (I18N.text[pt]) i18nAttrs.push({ el: el, a: a, pt: pt });
+    });
+  });
+  var PAGE_TITLE = document.title;
+  function readLang() {
+    var v = new URLSearchParams(location.search).get('lang');
+    if (!v) { try { v = localStorage.getItem('numa-lang'); } catch (e) {} }
+    return !v || v === 'pt' ? 'pt' : 'en';
+  }
+  function applyLang(l) {
+    lang = l;
+    i18nEls.forEach(function (x) { x.el.innerHTML = l === 'en' ? I18N.html[x.el.dataset.i18n] : x.pt; });
+    i18nAttrs.forEach(function (x) { x.el.setAttribute(x.a, tx(x.pt)); });
+    document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
+    document.title = tx(PAGE_TITLE);
+    document.getElementById('menu-label').textContent = tx('Seções');
+    document.getElementById('lang-current').textContent = l.toUpperCase();
+    document.querySelectorAll('.lang-menu button').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === l); });
+  }
+  applyLang(readLang());
+
   var deck = document.getElementById('deck');
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var count = document.getElementById('count');
@@ -1113,7 +1476,7 @@
     current = i;
     count.textContent = (i + 1) + ' / ' + slides.length;
     progress.style.width = ((i + 1) / slides.length * 100) + '%';
-    sec.textContent = slides[i].dataset.sec || '';
+    sec.textContent = tx(slides[i].dataset.sec || '');
     if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
   }
   var io = new IntersectionObserver(function (entries) {
@@ -1138,7 +1501,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('model-viewer')) e.target.blur();
     var k = e.key;
-    if (k === 'Escape') { window.__setMenu && window.__setMenu(false); return; }
+    if (e.target.closest && e.target.closest('#lang-switch') && (k === 'Enter' || k === ' ')) return;
+    if (k === 'Escape') { setLangMenu(false); window.__setMenu && window.__setMenu(false); return; }
     if (k === 'm' || k === 'M') { window.__setMenu && window.__setMenu(!window.__menuOpen()); return; }
     if (window.__menuOpen && window.__menuOpen()) return;
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(current + 1); }
@@ -1176,6 +1540,7 @@
   var NAMES = { '01': 'A tecnologia não é neutra', '02': 'Cypherpunks', '03': 'Economia política', '04': 'Comunidade', '05': 'Atividade' };
   var panel = document.getElementById('menu-panel');
   var mbtn = document.getElementById('menu-btn');
+  function buildMenu() {
   var groups = [], seenNum = false;
   slides.forEach(function (sl, i) {
     var m = (sl.dataset.sec || '').match(/^(0\d)/);
@@ -1183,7 +1548,7 @@
     if (m) seenNum = true;
     var g = groups[groups.length - 1];
     if (!g || g.key !== key) { g = { key: key, items: [] }; groups.push(g); }
-    var t = sl.dataset.title;
+    var t = sl.dataset.title && tx(sl.dataset.title);
     if (!t) {
       var h = sl.querySelector('h1, h2') || sl.querySelector('.statement, .quote, .q-big') || sl.querySelector('.label');
       if (h) { var c = h.cloneNode(true); c.querySelectorAll('br').forEach(function (b) { b.replaceWith(' '); }); t = c.textContent; } else { t = 'Slide ' + (i + 1); }
@@ -1193,11 +1558,29 @@
     g.items.push({ i: i, t: t });
   });
   panel.innerHTML = groups.map(function (g) {
-    var head = g.key === 'start' ? 'Abertura' : g.key === 'end' ? 'Fechamento' : '<b>' + g.key + '</b>' + NAMES[g.key];
+    var head = g.key === 'start' ? tx('Abertura') : g.key === 'end' ? tx('Fechamento') : '<b>' + g.key + '</b>' + tx(NAMES[g.key]);
     return '<div class="menu-group"><h4>' + head + '</h4>' + g.items.map(function (it) {
       return '<button class="menu-item" data-i="' + it.i + '"><span>' + (it.i + 1) + '</span>' + it.t + '</button>';
     }).join('') + '</div>';
   }).join('');
+  }
+  buildMenu();
+
+  var langBtn = document.getElementById('lang-btn');
+  var langMenu = document.getElementById('lang-menu');
+  function setLangMenu(open) { langMenu.classList.toggle('open', open); langBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  langBtn.addEventListener('click', function () { setMenu(false); setLangMenu(!langMenu.classList.contains('open')); });
+  langMenu.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var keep = current;
+    try { localStorage.setItem('numa-lang', b.dataset.lang); } catch (err) {}
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+    applyLang(b.dataset.lang); buildMenu(); setLangMenu(false); b.blur();
+    deck.style.scrollBehavior = 'auto'; deck.scrollTop = slides[keep].offsetTop; deck.style.scrollBehavior = '';
+    update(keep);
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#lang-switch')) setLangMenu(false); });
+
   function setMenu(open) {
     panel.classList.toggle('open', open);
     mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');

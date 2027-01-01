@@ -1579,7 +1579,7 @@
           <span class="writing-card-arrow writing-card-arrow--green">↗</span>
         </div>
       </a>
-      <a href="cripto-e-sociedade.html" target="_blank" class="writing-card slide-card">
+      <a id="cs-card" href="cripto-e-sociedade.html" target="_blank" class="writing-card slide-card">
         <div class="slide-card-thumb slide-card-thumb--cs" aria-hidden="true">
           <model-viewer src="assets/img/aulas/cube-cascade.web.glb" alt="" loading="eager" autoplay environment-image="neutral" exposure="1" shadow-intensity="0" interaction-prompt="none" disable-zoom disable-pan auto-rotate auto-rotate-delay="0" rotation-per-second="10deg" camera-orbit="35deg 70deg auto"></model-viewer>
           <div class="slide-card-pills">
@@ -1591,8 +1591,8 @@
           <span class="slide-card-credit">3D: Cube Cascade · Tycho Magnetic Anomaly</span>
         </div>
         <div class="slide-card-body">
-          <div class="writing-card-cat" data-i18n="slides.cat">Slides (Portuguese Only)</div>
-          <div class="writing-card-title" data-i18n="slides.cs_title">Cripto &amp; Sociedade: Um panorama sociocultural</div>
+          <div class="writing-card-cat" data-i18n="slides.cs_cat">Slides (English &amp; Portuguese)</div>
+          <div class="writing-card-title" data-i18n="slides.cs_title">Crypto &amp; Society: A sociocultural overview</div>
           <div class="writing-card-excerpt" data-i18n="slides.cs_desc">Critical thinking, cypherpunks, political economy, and virtual communities.</div>
           <span class="writing-card-arrow writing-card-arrow--green">↗</span>
         </div>
@@ -1811,6 +1811,8 @@
       b.classList.toggle('active', b.dataset.lang === currentLang);
     });
     document.documentElement.lang = HTMLLANG[currentLang] || 'en';
+    var csCard = document.getElementById('cs-card');
+    if (csCard) csCard.href = 'cripto-e-sociedade.html?lang=' + (currentLang === 'pt' ? 'pt' : 'en');
   }
 
   function loadAndApply(lang) {
